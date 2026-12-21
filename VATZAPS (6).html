@@ -1,0 +1,1722 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VATZAPS</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 auto;padding:14px;max-width:560px;background:#f4f8fb;color:#1b2733}
+h2{text-align:center;margin:48px 0 12px;font-size:28px;letter-spacing:1px;color:#0079c2}
+h3,h4{margin:14px 0 8px;color:#0079c2}
+p{line-height:1.5}
+button{font-size:15px;font-weight:600;margin:3px 2px;padding:10px 14px;border:0;border-radius:10px;background:#00a2ff;color:#fff;cursor:pointer}
+button:active{background:#0087d6}
+input,textarea{font-size:16px;margin:3px 2px;padding:10px 12px;border:1px solid #c9d8e3;border-radius:10px;background:#fff;color:#1b2733;max-width:100%}
+input:not([type]),input[type=number],textarea{width:100%}
+label{display:inline-block;margin:4px 10px 4px 0}
+.b{display:block;width:100%;text-align:left;padding:14px;margin:6px 0;background:#fff;color:#0079c2;box-shadow:0 1px 3px #0002}
+.m{background:#fff;border-radius:12px;margin:8px 0;padding:10px;word-break:break-word;box-shadow:0 1px 2px #0002;max-width:88%}
+.me{background:#d6efff;margin-left:auto}
+.m button{font-size:13px;padding:6px 10px}
+canvas{display:block;max-width:100%;margin:8px auto;border-radius:10px}
+img,video{display:block;max-width:220px;border-radius:10px;margin:6px 0}
+img[width]{display:inline-block;vertical-align:middle;margin:0 8px 0 0;object-fit:cover}
+small{color:#6b7b88;cursor:pointer}
+i{display:block;color:#6b7b88;border-left:3px solid #00a2ff;padding-left:6px;margin-bottom:4px}
+hr{border:0;border-top:1px solid #d5e0e8;margin:18px 0}
+button{touch-action:manipulation}
+.bk{text-align:left}
+.bk button{background:#6b7b88}
+body{text-align:center}
+.b{text-align:center}
+.m{text-align:left;margin:8px auto}
+#ms .m{margin:8px auto 8px 0}
+#ms .me{margin:8px 0 8px auto}
+canvas{display:block;max-width:100%;margin:8px auto;border-radius:10px}
+img,video{margin:6px auto}
+img[width]{margin:0 8px 0 0}
+.row{display:flex;gap:6px;align-items:center}
+.row button{flex:1;margin:3px 0}
+.row input{flex:1 1 auto;width:auto;min-width:0;margin:3px 0}
+.row .snd{flex:0 0 auto;padding:10px 20px}
+#ir{position:sticky;bottom:0;background:#f4f8fb;padding:6px 0}
+body{background:#fff}
+.hd{background:#00a2ff;color:#fff;text-align:center;padding:28px 10px;font-size:22px;margin:-14px -14px 10px;letter-spacing:1px}
+.gr{display:grid;grid-template-columns:1fr 1fr;row-gap:10px}
+button.t{background:none;color:#1b2733;box-shadow:none;border-radius:12px;font-size:16px;font-weight:500;display:flex;flex-direction:column;align-items:center;margin:0;padding:34px 8px}
+button.t:active{background:#eaf6ff}
+button.t em{display:block;font-size:12px;font-style:normal;font-weight:400;color:#6b7b88;margin-top:3px}
+button.t span{font-size:58px;line-height:1;margin-bottom:14px}
+#ov{position:fixed;top:0;left:0;right:0;bottom:0;background:#f4f8fb;overflow:auto;display:none;padding:14px;z-index:200}
+
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;object-fit:cover;flex:none;color:#fff;font-weight:700;box-shadow:0 2px 8px #0003;margin:0;vertical-align:middle}
+img.av{display:inline-block;max-width:none;margin:0}
+.hd{background:linear-gradient(135deg,#00b4ff,#0066d6);border-radius:0 0 26px 26px;box-shadow:0 6px 18px #0079c244}
+.hd .av{border:3px solid #fff;margin-bottom:8px}
+#hav{display:block}
+.li{display:flex;align-items:center;gap:12px;max-width:100%;padding:10px 12px;border-radius:16px;cursor:pointer;box-shadow:0 2px 10px #00457a14;border:1px solid #e6f0f7}
+.li:active{background:#eaf6ff}
+.lt{flex:1;min-width:0;text-align:left}
+.lt b{display:block;color:#1b2733;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lt small{display:block;cursor:default;font-size:13px}
+.b.li2{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:16px;font-weight:500;border:1px solid #e6f0f7}
+.sb{background:#e7f6ff;color:#0079c2;font-size:12px;padding:7px 10px;margin:0;box-shadow:none}
+.rw{position:relative;display:inline-block;flex:none;line-height:0}
+.rw.ring .av{box-shadow:0 0 0 2px #fff,0 0 0 5px #00c46a}
+.dot{position:absolute;right:0;bottom:0;width:14px;height:14px;border-radius:50%;background:#2ecc71;border:2px solid #fff}
+.bd{display:none;background:#ff3b5c;color:#fff;border-radius:999px;min-width:22px;height:22px;padding:0 6px;font-size:12px;font-weight:700;align-items:center;justify-content:center;flex:none}
+button.t{position:relative}
+.t .bd{position:absolute;top:24px;left:calc(50% + 16px);box-shadow:0 0 0 2px #fff}
+.chh{display:flex;align-items:center;gap:12px;margin:8px 0 10px;text-align:left}
+.chh h3{margin:0;font-size:20px}
+.mr{display:flex;align-items:flex-end;gap:8px;margin:8px 0}
+.mr.mine{flex-direction:row-reverse}
+#ms .mr .m{margin:0;max-width:calc(100% - 50px);border-radius:16px 16px 16px 4px}
+#ms .mr.mine .m{border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,#d6efff,#b9e3ff)}
+#nt{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;width:calc(100% - 24px);max-width:536px;transform:translate(-50%,-170%);transition:transform .4s cubic-bezier(.2,.9,.3,1.15);z-index:99;display:flex;align-items:center;gap:12px;padding:10px 12px;background:#fff;border-radius:18px;box-shadow:0 10px 30px #0000004d;border:1px solid #d9ebf7;text-align:left;cursor:pointer}
+#nt.on{transform:translate(-50%,0)}
+#nt .tx{flex:1;min-width:0}
+#nt .tx b,#nt .tx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nt .tx span{color:#51606c;font-size:14px}
+#nt .nk{display:block;color:#00a2ff;font-size:11px;font-weight:700;letter-spacing:.6px;cursor:pointer}
+#nt .nx{background:none;color:#8a98a4;box-shadow:none;margin:0;padding:6px 8px;font-size:16px}
+.m.sk,#ms .mr .m.sk,#ms .mr.mine .m.sk{background:none!important;box-shadow:none!important;padding:2px 4px}
+.stk{display:block;width:150px;max-width:100%;margin:4px 0;border-radius:0;filter:drop-shadow(0 3px 6px #0003)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sc2{position:relative}
+img.sp{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:16px;box-shadow:0 2px 8px #0002;padding:4px;margin:0;max-width:none;cursor:pointer}
+img.sp:active{transform:scale(.94)}
+.sx{position:absolute;top:2px;right:2px;margin:0;padding:2px 7px;font-size:12px;border-radius:50%;background:#ff3b5c}
+
+body{background:linear-gradient(180deg,#e6f4ff 0,#fff 300px) no-repeat,#fff}
+input:focus,textarea:focus{outline:none;border-color:#00a2ff;box-shadow:0 0 0 3px #00a2ff33}
+.gr{gap:12px;padding:6px 2px}
+button.t{background:#fff;box-shadow:0 4px 14px #00457a14;border:1px solid #e6f0f7;padding:26px 8px}
+#ov{background:linear-gradient(180deg,#e6f4ff,#f7fbff)}
+#ms{background:radial-gradient(#cfe4f4 1.3px,transparent 1.5px) 0 0/22px 22px,linear-gradient(180deg,#eaf5fe,#f5f8ff);border-radius:18px;padding:10px;min-height:220px}
+#ir{background:linear-gradient(0deg,#fff 75%,#fff0)}
+.au{margin:-14px;min-height:100vh;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#00c6ff 0%,#0072ff 55%,#5b3cff 100%)}
+body:has(.au){background:linear-gradient(160deg,#00c6ff 0%,#0072ff 55%,#5b3cff 100%) fixed}
+.au:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#ffffff1f;top:-90px;right:-90px}
+.au:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#ffffff14;bottom:-70px;left:-70px}
+.au>*{position:relative;z-index:1}
+.lg{width:96px;height:96px;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:54px;box-shadow:0 12px 30px #0004;margin-bottom:18px}
+.wt{color:#fff;font-size:40px;letter-spacing:4px;margin:0 0 10px;text-shadow:0 3px 12px #0003}
+.ws{color:#ffffffe6;max-width:320px;line-height:1.5;margin:0}
+.wb{display:flex;gap:12px;margin-top:26px}
+.wp{background:#fff;color:#0066d6;font-size:17px;padding:14px 34px;border-radius:30px;box-shadow:0 8px 20px #0003}
+.wo{background:#ffffff26;color:#fff;font-size:17px;padding:12px 32px;border-radius:30px;border:2px solid #fff}
+.ac{width:100%;max-width:400px;background:#fffffff2;border-radius:26px;padding:28px 22px;box-shadow:0 20px 50px #00225a55;text-align:center}
+.ac h3{color:#0b2f4a;margin:0 0 6px;font-size:23px}
+.ac p{color:#6b7b88;margin:0 0 14px;font-size:14px}
+.fi{position:relative;margin:10px 0}
+.fi .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;z-index:1}
+.fi input{width:100%;margin:0;padding:14px 14px 14px 44px;border-radius:14px;background:#f4f9fd;border:1.5px solid #d6e6f2}
+.pw input{padding-right:50px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;color:#6b7b88;box-shadow:none;margin:0;font-size:18px}
+.pb{width:100%;padding:14px;font-size:16px;border-radius:14px;background:linear-gradient(135deg,#00b4ff,#0066d6);box-shadow:0 6px 16px #0072ff55;margin:14px 0 6px}
+.sw{color:#6b7b88;font-size:14px;margin-top:8px}
+.lk{background:none;color:#0079c2;box-shadow:none;font-weight:700;padding:6px 8px;margin:0;font-size:14px}
+.ok{font-size:58px;margin-bottom:6px}
+.gg{display:flex;gap:10px;margin:6px 0 4px}
+.gp{flex:1;margin:0}
+.gp input{display:none}
+.gp span{display:block;padding:16px 6px;border:2px solid #cfe3f1;border-radius:16px;font-weight:700;line-height:1.7;color:#35506a;cursor:pointer;font-size:15px}
+.gp input:checked+span{border-color:#00a2ff;background:#e8f6ff;color:#0079c2}
+
+/* ===== TEMA MULUS & SERAGAM ===== */
+html{background:#eaf4ff;scroll-behavior:smooth}
+body,body:has(.au){background:transparent!important}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#d9efff 0%,#ece6ff 50%,#d8f7ff 100%)}
+body:after{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 20%,#7cd2ff66,transparent 38%),radial-gradient(circle at 85% 30%,#b9a4ff55,transparent 42%),radial-gradient(circle at 50% 92%,#6ff0ff55,transparent 42%);animation:drift 16s ease-in-out infinite alternate}
+body:has(.au):before{background:linear-gradient(160deg,#00c6ff 0%,#0072ff 55%,#5b3cff 100%)}
+body:has(.au):after{background:radial-gradient(circle at 20% 15%,#ffffff33,transparent 35%),radial-gradient(circle at 85% 80%,#ffffff26,transparent 40%)}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(3%,4%) scale(1.12)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+.pg{animation:pin .38s cubic-bezier(.2,.8,.2,1)}
+#ov{animation:fin .25s ease}
+.lg{animation:bob 3.6s ease-in-out infinite}
+.au:before,.au:after{animation:drift 9s ease-in-out infinite alternate}
+.hd{position:relative;overflow:hidden}
+.hd:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff22;top:-70px;right:-40px;animation:drift 8s ease-in-out infinite alternate}
+.hd:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:#ffffff18;bottom:-60px;left:-30px;animation:drift 10s ease-in-out infinite alternate}
+.hd>*{position:relative;z-index:1}
+button{background:linear-gradient(135deg,#00b4ff,#0072ff);box-shadow:0 4px 12px #0072ff40;transition:transform .18s,box-shadow .25s,filter .2s,background .2s}
+button:hover{filter:brightness(1.06)}
+button:not(.eye):active{transform:scale(.96)}
+.gr button.t{animation:pop .5s cubic-bezier(.2,.8,.2,1) backwards;background:#ffffffcc;backdrop-filter:blur(10px)}
+.gr button.t:nth-child(1){animation-delay:0.03s}
+.gr button.t:nth-child(2){animation-delay:0.09s}
+.gr button.t:nth-child(3){animation-delay:0.15s}
+.gr button.t:nth-child(4){animation-delay:0.21s}
+.gr button.t:nth-child(5){animation-delay:0.27s}
+.gr button.t:nth-child(6){animation-delay:0.33s}
+button.t:hover{transform:translateY(-3px);box-shadow:0 12px 26px #00457a26;filter:none}
+.li,.b.li2{background:#ffffffcc;backdrop-filter:blur(10px);transition:transform .2s,box-shadow .25s,background .2s}
+.li:hover,.b.li2:hover{transform:translateY(-2px);box-shadow:0 10px 24px #00457a22}
+.b.li2{color:#0b2f4a}
+.m{background:#ffffffe6}
+.mr .me,#ms .mr.mine .m{background:linear-gradient(135deg,#d6efff,#b9e3ff)}
+#ms{background:radial-gradient(#9fcbe866 1.3px,transparent 1.5px) 0 0/22px 22px,#ffffff80;backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px #ffffffb3}
+#ir{background:linear-gradient(0deg,#eaf3ff 72%,#eaf3ff00)}
+.bk button{background:#ffffffd9;color:#0079c2;box-shadow:0 2px 10px #00457a1f;border-radius:20px;padding:8px 16px;backdrop-filter:blur(8px)}
+.bk button:before{content:"‹ ";font-weight:800}
+input,textarea{border:1.5px solid #d6e6f2;border-radius:14px;background:#ffffffee;transition:border-color .2s,box-shadow .2s}
+input[type=checkbox],input[type=radio]{accent-color:#00a2ff;width:18px;height:18px;vertical-align:middle}
+h3{font-size:20px;color:#0b4a7a}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== TAMPILAN LOGIN SIMPLE (BIRU POLOS + KARTU PUTIH) ===== */
+body:has(.au):before{background:#00aeef}
+body:has(.au):after{display:none}
+.au{background:#00aeef;padding:24px 18px}
+.au:before,.au:after{display:none}
+.lg{animation:none;box-shadow:0 10px 26px #0003}
+.ac{max-width:400px;background:#fff;border-radius:34px;padding:46px 34px 38px;box-shadow:0 14px 40px #00649c40;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+.ac h3{font-size:22px;color:#2a3b4a;margin:0 0 18px;font-weight:600}
+.ac .fi{margin:0 0 16px}
+.ac .fi input{padding:15px 26px;border-radius:999px;background:#f4f4f4;border:2px solid transparent;font-size:17px;color:#444;box-shadow:none;transition:background .2s,border-color .2s,box-shadow .2s}
+.ac .fi input::placeholder{color:#777}
+.ac .fi input:focus{background:#fff;border-color:#6aaee0;box-shadow:0 0 0 4px #6aaee033}
+.ac .pw input{padding-right:54px}
+.ac .eye{right:10px;font-size:17px;opacity:.55;padding:6px 8px;background:none;box-shadow:none;filter:none}
+.fg{text-align:right;margin:-6px 6px 14px}
+.fg .lk{font-size:13px;font-weight:400;color:#777;padding:2px 0}
+.ac .pb{width:100%;padding:13px;margin:6px 0 0;border-radius:999px;border:1px solid #2b5fa8;background:linear-gradient(90deg,#6aaae0 0%,#6aaae0 25%,#2b62ae 100%);color:#fff;font-size:21px;font-weight:600;letter-spacing:.3px;box-shadow:none;transition:transform .18s,filter .2s}
+.ac .pb:hover{filter:brightness(1.05)}
+.ac .pb2{background:#f4f4f4;border:2px solid transparent;color:#2b62ae;font-size:17px;margin:0 0 14px}
+.ac .sw{margin-top:22px;font-size:15px;color:#666}
+.ac .lk{color:#0a6ba5;font-size:17px;font-weight:500;padding:0 2px;background:none}
+.pv{margin:0 0 18px}
+.pv .av{box-shadow:0 6px 18px #0002}
+.gg{gap:12px;margin:0 0 18px}
+.gp span{padding:14px 6px;border:2px solid transparent;border-radius:999px;background:#f4f4f4;color:#555;font-size:17px;font-weight:600;line-height:1.2;transition:all .22s}
+.gp:hover span{background:#eaf3fb}
+.gp input:checked+span{border-color:#2b5fa8;background:linear-gradient(90deg,#6aaae0,#2b62ae);color:#fff;transform:scale(1.04)}
+.ac input[type=number]{-moz-appearance:textfield}
+.ac input[type=number]::-webkit-outer-spin-button,.ac input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* ===== KOLOM KETIK PESAN: SEPERTI KOLOM CARI USERNAME, TOMBOL KIRIM DI DALAM ===== */
+#q,#t{border-radius:999px;padding:13px 22px;background:#f4f4f4;border:2px solid transparent;font-size:16px;transition:background .2s,border-color .2s,box-shadow .2s}
+#q{margin:6px 0 10px}
+#q:focus,#t:focus{background:#fff;border-color:#6aaee0;box-shadow:0 0 0 4px #6aaee033}
+.row.sr{position:relative;display:block}
+.row.sr input{width:100%;margin:3px 0;padding-right:62px}
+.row.sr .snd{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;margin:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:linear-gradient(135deg,#6aaae0,#2b62ae);box-shadow:none;flex:none}
+.row.sr .snd:active{transform:translateY(-50%) scale(.9)}
+
+/* ===== POLOS: TANPA ANIMASI, TANPA EFEK ===== */
+*,*:before,*:after{animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;filter:none!important}
+html,body,body:has(.au){background:#fff!important}
+body:before,body:after,body:has(.au):before,body:has(.au):after{display:none!important}
+.au,.hd,#ov,#ms,#ir,.gr button.t,.li,.b.li2,.m,.mr .me,#ms .mr.mine .m,.bk button,button.t{background-image:none!important}
+.au{background:#fff;min-height:80vh;padding:20px;margin:0}
+.au:before,.au:after,.hd:before,.hd:after{display:none!important}
+.ac{max-width:320px;background:none;border-radius:0;padding:0;text-align:left}
+.ac input:not([type=radio]){display:block;width:100%;margin:0 0 8px;padding:10px;font-size:16px;border:1px solid #888;border-radius:0;background:#fff}
+.ac label{display:block;margin:0 0 8px;font-size:16px}
+.ac input[type=radio]{width:auto;height:auto}
+.ac #pv{margin:0 0 8px}
+button,.pb,.lk{background:#ddd;color:#000;border:1px solid #888;border-radius:0;font-weight:400;font-size:16px;padding:10px;margin:0 0 8px;width:auto}
+.pb{display:block;width:100%}
+.lk{display:block;width:100%;background:none;border:0;color:#00e;text-decoration:underline}
+button.sb,.m button,.bk button{font-size:14px;padding:6px 10px}
+.hd{background:#eee!important;color:#000;border-radius:0;margin:-14px -14px 10px;padding:14px;font-size:18px}
+.hd small{color:#000!important}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button.t,.gr button.t{background:#fff;color:#000;border:1px solid #888;border-radius:0;padding:14px 8px}
+button.t span{font-size:36px;margin-bottom:6px}
+.li,.b.li2{background:#fff;border:1px solid #888;border-radius:0}
+.m{background:#fff;border:1px solid #bbb;border-radius:0}
+#ms,#ov{background:#fff;border-radius:0;border:1px solid #bbb}
+#ms .mr .m,#ms .mr.mine .m{border-radius:0}
+#ms .mr.mine .m,.me{background:#eee!important}
+#ir{background:#fff}
+input,textarea,#q,#t{border:1px solid #888;border-radius:0;background:#fff;padding:10px}
+input:focus,textarea:focus,#q:focus,#t:focus{outline:1px solid #000;border-color:#000}
+.row{display:flex;gap:6px;align-items:center}
+.row .snd{position:static;width:auto;height:auto;border-radius:0;padding:10px 16px;transform:none}
+.row input{flex:1 1 auto;width:auto;margin:3px 0}
+#q{width:100%;margin:6px 0 10px}
+h3{color:#000}
+.ac .wt{color:#000;font-size:28px;letter-spacing:0;margin:0 0 16px;text-align:left;text-shadow:none}
+
+/* ===== FONT JELEK + SEMUA PERSEGI + NOTIF LANGSUNG ===== */
+*,*:before,*:after{font-family:"Comic Sans MS","Courier New",monospace!important;border-radius:0!important;animation:none!important;transition:none!important;box-shadow:none!important}
+.av,.dot,.bd,.rw,img,video,canvas,input,textarea,button,.m,.li,#nt,#ms{border-radius:0!important}
+.av{box-shadow:none!important}
+.rw.ring .av{outline:3px solid #0a0}
+#nt{background:#fff;border:2px solid #000;display:none;transform:none!important;left:10px;right:10px;width:auto;max-width:none;top:0}
+#nt.on{display:flex}
+
+/* ===== NOTIF TIDAK MENUTUPI + ANGKA LENCANA ===== */
+#nt{position:sticky!important;top:0!important;left:auto!important;right:auto!important;width:auto!important;max-width:none!important;margin:-14px -14px 8px!important;padding:6px 10px!important;gap:8px!important;z-index:99;background:#ffffcc!important;border:0!important;border-bottom:2px solid #000!important;display:none}
+#nt.on{display:flex!important}
+#nt:empty{display:none!important}
+#nt .av{width:32px!important;height:32px!important}
+button.t .bd,.t .bd{position:absolute!important;top:6px!important;right:6px!important;left:auto!important;bottom:auto!important;transform:none!important;margin:0!important}
+.bd{background:#d00;color:#fff;min-width:22px;height:22px;padding:0 5px;font-size:13px;line-height:22px;justify-content:center;align-items:center}
+#lk{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:300;display:none;overflow:auto;padding:14px}
+#bt p{margin:6px 0;color:#c00}
+
+/* ===== SUPER JELEK (GAYA WINDOWS 95) ===== */
+html,body,body:has(.au),.au,#lk,#ov{background:#c0c0c0!important}
+body{color:#000;font-size:17px}
+h3,h4{color:#800000!important;text-decoration:underline}
+.hd{background:#000080!important;color:#fff!important;font-size:24px;text-decoration:underline;border-bottom:4px solid #000}
+.hd small{color:#fff!important}
+button,.pb,button.t,.gr button.t,.b.li2,.li,.m,.bk button,.sb{background:#c0c0c0!important;color:#000!important;border:3px outset #fff!important;font-weight:bold!important}
+button:active,.b.li2:active,.li:active{border-style:inset!important}
+.lk{background:none!important;border:0!important;color:#00f!important;text-decoration:underline!important}
+input,textarea,#q,#t{background:#fff!important;color:#000;border:3px inset #808080!important}
+input[type=radio],input[type=checkbox]{border:0!important}
+#ms{background:#9a9a9a!important;border:3px inset #fff!important}
+#ms .mr .m{background:#e8e8e8!important}
+#ms .mr.mine .m,.me{background:#99ff99!important}
+hr{border:0;border-top:3px solid #000;margin:16px 0}
+.av{border:2px solid #000}
+.dot{background:#0f0;border:2px solid #000}
+.bd{background:#f00!important;color:#fff!important;border:2px solid #000}
+#nt{background:#c0c0c0!important;color:#000!important;border:0!important;border-bottom:4px solid #000!important}
+#nt .tx span,#nt .tx b{color:#000!important}
+#nt .nk{color:#800000!important}
+#nt .nx{background:#c0c0c0!important;color:#000!important;border:3px outset #fff!important}
+
+/* ===== BERSIH, SIMPEL, PERSEGI ===== */
+html,body{background:#fff!important;color:#1b2733}
+html body *:not(#q1):not(#q2){font-family:Arial,Helvetica,sans-serif!important;word-spacing:0!important;text-decoration:none!important}
+html body :is(.au,#lk,#ov,#ir):not(#q1):not(#q2){background:#fff!important}
+html body :is(h3,h4):not(#q1):not(#q2){color:#0b4a7a!important}
+html body :is(button,.pb):not(#q1):not(#q2){background:#00a2ff!important;color:#fff!important;border:0!important;font-weight:600!important}
+html body :is(.sb,.bk button,#nt .nx):not(#q1):not(#q2){background:#e6f4fd!important;color:#0079c2!important;border:0!important;font-weight:600!important}
+html body :is(.li,.m,.b.li2,button.t,.gr button.t):not(#q1):not(#q2){background:#fff!important;color:#1b2733!important;border:1px solid #d5e0e8!important;font-weight:normal!important}
+html body .lk:not(#q1):not(#q2){background:none!important;border:0!important;color:#0079c2!important;text-decoration:underline!important;font-weight:600!important}
+html body :is(input,textarea,#q,#t):not(#q1):not(#q2){background:#fff!important;color:#1b2733!important;border:1px solid #b8c4cc!important}
+html body :is(input,textarea,#q,#t):focus:not(#q1):not(#q2){border-color:#00a2ff!important}
+html body .hd:not(#q1):not(#q2){background:#00a2ff!important;color:#fff!important;border:0!important}
+html body .hd *:not(#q1):not(#q2){color:#fff!important}
+html body #ms:not(#q1):not(#q2){background:#eef4f8!important;border:1px solid #d5e0e8!important}
+html body #ms .mr .m:not(#q1):not(#q2){background:#fff!important;border:1px solid #d5e0e8!important}
+html body #ms .mr.mine .m,html body .me:not(#q1):not(#q2){background:#cfeaff!important}
+html body #ms .mr .m.sk:not(#q1):not(#q2){background:none!important;border:0!important}
+html body .av:not(#q1):not(#q2){border:0!important;color:#fff!important}
+html body .bd:not(#q1):not(#q2){background:#e53935!important;color:#fff!important;border:0!important}
+html body .dot:not(#q1):not(#q2){background:#2ecc71!important;border:2px solid #fff!important}
+html body #nt:not(#q1):not(#q2){background:#fff!important;color:#1b2733!important;border:0!important;border-bottom:2px solid #00a2ff!important}
+html body #nt .tx span:not(#q1):not(#q2){color:#51606c!important}
+html body hr:not(#q1):not(#q2){border:0!important;border-top:1px solid #d5e0e8!important}
+
+/* ===== DIALOG HTML (pengganti alert/confirm bawaan browser) ===== */
+#dlg{border:2px solid #000;background:#fff;color:#000;padding:0;width:min(86vw,360px);max-width:86vw}
+#dlg::backdrop{background:rgba(0,0,0,.5)}
+#dlg form{margin:0;padding:16px;display:flex;flex-direction:column;gap:14px}
+#dlg p{margin:0;font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+#dlg .db{display:flex;gap:8px;justify-content:flex-end}
+#dlg button{padding:8px 16px;border:2px solid #000;background:#ffffcc;color:#000;font-size:14px;font-weight:bold;cursor:pointer}
+#dlg button.no{background:#fff}
+
+.rxc{display:inline-block;border:1px solid #bbb;background:#fff;padding:1px 7px;margin:4px 4px 0 0;font-size:14px;cursor:pointer;color:#000}
+.rxc.on{border-color:#0a74ff;background:#e3f0ff}
+
+/* ===== FULL SCREEN SEMUA HALAMAN (LOGIN, MENU, CHAT, TOOLS, OVERLAY, LOCK) ===== */
+html, body {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+}
+
+#a {
+  width: 100% !important;
+  min-height: 100dvh !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+}
+
+/* Saat di halaman login/daftar/setup, #a tanpa padding agar full screen penuh */
+#a:has(.au) {
+  padding: 0 !important;
+}
+
+/* Halaman Login / Daftar / Setup */
+.au {
+  width: 100% !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 24px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.ac {
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+/* Header Menu Utama full lebar */
+.hd {
+  width: calc(100% + 28px) !important;
+  margin: -14px -14px 14px -14px !important;
+  padding: 20px 14px !important;
+}
+
+/* Notifikasi bar full lebar */
+#nt {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+
+/* Semua overlay, panduan, kunci sandi, stiker, media full screen */
+#ov, #lk {
+  width: 100% !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+}
+
+/* Kontainer panduan agar penuh */
+#ov > div {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Input sticky di bagian bawah chat full lebar */
+#ir {
+  width: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  padding: 8px 0 !important;
+}
+.en{display:block;font-size:.72em;font-weight:400;font-style:normal;opacity:.8;letter-spacing:0;text-transform:none;margin-top:2px;line-height:1.2}
+.tb{display:flex;gap:6px;margin:6px 0 8px}.tb button{flex:1 1 0;min-width:0;margin:0;padding:9px 6px;font-size:12.5px;line-height:1.25;white-space:normal;word-break:break-word}.tb button:empty{display:none}.tb button.on{background:#0079c2}
+</style></head><body><dialog id=dlg><form method=dialog><p id=dm></p><div class=db><button type=submit value=no class=no id=dn>BATAL</button><button type=submit value=ok id=dk>OK</button></div></form></dialog><div id=nt></div><div id=a></div><div id=ov></div><div id=lk></div><script>
+/* ===== KONFIGURASI VATZAPS AI (OpenRouter). Kunci di sini bisa dilihat siapa saja yang membuka file ini ===== */
+const OR_KEY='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',AI_MODEL='openai/gpt-4o-mini';
+let VR=null,AIR=null,CQ='',TYT=0,TYR={},MET={},SW={},RN=0,AIW=0,PCP='';
+const RXE=['👍','❤️','😂','😮','😢','🙏'],AIT=/^\s*(@ai|_ai|@ea1|ea1)\b/i;
+const VZLOGO=z=>`<svg width="${z}" height="${z}" viewBox="0 0 40 40" style="display:block;flex:none"><circle cx="20" cy="20" r="20" fill="#0a74ff"/><path d="M10 12h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H21l-6 5v-5h-5a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#fff"/><path d="M14.5 16.5l5.5 7 5.5-7" stroke="#0a74ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,VZH=()=>`<div style="display:flex;align-items:center;gap:12px;margin:0 0 16px">${VZLOGO(60)}<h1 class=wt style="margin:0">VATZAPS</h1></div>`;
+const AILOGO=z=>`<svg width="${z}" height="${z}" viewBox="0 0 40 40" style="vertical-align:middle;display:inline-block;flex:none"><circle cx="20" cy="20" r="20" fill="#0a74ff"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="Arial,sans-serif">AI</text></svg>`;
+const ICO={
+users:'<circle cx="20" cy="15" r="5" fill="#fff"/><path d="M10 30c0-5.5 4.5-8.5 10-8.5s10 3 10 8.5z" fill="#fff"/>',
+grps:'<path d="M10 12h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H21l-6 5v-5h-5a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="15" cy="19" r="1.6" fill="#0a74ff"/><circle cx="20" cy="19" r="1.6" fill="#0a74ff"/><circle cx="25" cy="19" r="1.6" fill="#0a74ff"/>',
+chans:'<path d="M9 17h6l9-6v18l-9-6H9z" fill="#fff"/><path d="M27.5 15c2.2 3 2.2 7 0 10M30.5 12.5c3.6 4.6 3.6 10.4 0 15" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+stat:'<circle cx="20" cy="20" r="10" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M20 14v6.5l4.5 2.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+stk:'<path d="M11 11h18v12l-7 7H11z" fill="#fff"/><path d="M22 30v-7h7z" fill="#9cc8ff"/><circle cx="16.5" cy="17" r="1.7" fill="#0a74ff"/><circle cx="23.5" cy="17" r="1.7" fill="#0a74ff"/>',
+pen:'<circle cx="20" cy="20" r="8.5" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3.3 3.3"/><circle cx="20" cy="20" r="7" fill="#fff"/><circle cx="20" cy="20" r="3" fill="#0a74ff"/>'};
+Object.assign(ICO,{
+foto:'<rect x="9" y="12" width="22" height="17" rx="3" fill="#fff"/><circle cx="16" cy="18" r="2.4" fill="#0a74ff"/><path d="M11 27l7-6 4 4 3-3 6 5z" fill="#0a74ff"/>',
+vid:'<rect x="8" y="13" width="17" height="14" rx="3" fill="#fff"/><path d="M27 18l6-4v12l-6-4z" fill="#fff"/>',
+voice:'<rect x="16.5" y="9" width="7" height="14" rx="3.5" fill="#fff"/><path d="M12 20c0 5 3.5 8 8 8s8-3 8-8M20 28v4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+doc:'<path d="M12 9h11l6 6v16H12z" fill="#fff"/><path d="M23 9v6h6" fill="#9cc8ff"/><path d="M16 21h9M16 25h9" stroke="#0a74ff" stroke-width="2"/>',
+loc:'<path d="M20 31s-8-8.5-8-14a8 8 0 0 1 16 0c0 5.5-8 14-8 14z" fill="#fff"/><circle cx="20" cy="17" r="3" fill="#0a74ff"/>',
+kon:'<rect x="8" y="11" width="24" height="18" rx="3" fill="#fff"/><circle cx="16" cy="18" r="2.8" fill="#0a74ff"/><path d="M11 26c0-3 2.2-4.2 5-4.2s5 1.2 5 4.2z" fill="#0a74ff"/><path d="M23 17h6M23 21h6" stroke="#0a74ff" stroke-width="2"/>',
+once:'<circle cx="20" cy="20" r="11" fill="none" stroke="#fff" stroke-width="2.6" stroke-dasharray="4 3"/><text x="20" y="25.5" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Arial,sans-serif">1</text>',
+cari:'<circle cx="18" cy="18" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M23.5 23.5L30 30" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
+bisu:'<path d="M13 27h14l-2-3v-5a5 5 0 0 0-10 0v5z" fill="#fff"/><circle cx="20" cy="29.5" r="1.8" fill="#fff"/><path d="M11 11l18 18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+msg:'<circle cx="12" cy="20" r="2.6" fill="#fff"/><circle cx="20" cy="20" r="2.6" fill="#fff"/><circle cx="28" cy="20" r="2.6" fill="#fff"/>',
+blok:'<circle cx="20" cy="20" r="10" fill="none" stroke="#fff" stroke-width="2.8"/><path d="M13 27L27 13" stroke="#fff" stroke-width="2.8"/>',
+kunci:'<rect x="12" y="19" width="16" height="12" rx="2.5" fill="#fff"/><path d="M15.5 19v-4a4.5 4.5 0 0 1 9 0v4" stroke="#fff" stroke-width="2.6" fill="none"/>',
+kirim:'<path d="M9 20L31 10l-6 20-5-8z" fill="#fff"/>',
+guide:'<path d="M9 12h9a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H9z" fill="#fff"/><path d="M31 12h-9a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h9z" fill="#9cc8ff"/>',
+baru:'<path d="M20 9l3.4 7 7.6 1.1-5.5 5.3 1.3 7.6L20 26.5l-6.8 3.5 1.3-7.6L9 17.1l7.6-1.1z" fill="#fff"/>',
+konv:'<g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15h18m0 0l-4-4m4 4l-4 4"/><path d="M30 25H12m0 0l4-4m-4 4l4 4"/></g>'});
+const BL=(k,z)=>k=='vai'?AILOGO(z):`<svg width="${z}" height="${z}" viewBox="0 0 40 40" style="vertical-align:middle;display:inline-block;flex:none"><circle cx="20" cy="20" r="20" fill="#0a74ff"/>${ICO[k]||''}</svg>`;
+const DLG=document.getElementById('dlg'),DQ=[];let DB_=0;
+function dnext(){if(DB_||!DQ.length)return;const q=DQ.shift();DB_=1;document.getElementById('dm').textContent=q.m;document.getElementById('dn').style.display=q.c?'':'none';DLG.returnValue='no';DLG.onclose=()=>{DB_=0;q.r(DLG.returnValue=='ok');dnext()};DLG.showModal();document.getElementById('dk').focus()}
+window.alert=m=>{DQ.push({m:String(m),c:0,r:()=>{}});dnext()};
+window.confirm=m=>new Promise(r=>{DQ.push({m:String(m),c:1,r});dnext()});
+
+const DB='https://vatzaps-default-rtdb.asia-southeast1.firebasedatabase.app/';
+const $=i=>document.getElementById(i),A=$('a'),BK='<div class=bk><button onclick="go(menu)">KEMBALI KE MENU</button></div>';
+let me=null,poll=null,P={},SD=null,SI=null,GP=null,GU=[],U={},CL={},CH='',CN='',CP='',CO={},CM={},CS='',RP='',LK=0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chk=async r=>{if(!r.ok)throw new Error(r.status==401||r.status==403?'Database menolak akses. Buka Firebase > Realtime Database > Rules, lalu ubah read dan write jadi true.':'Gagal terhubung ke database ('+r.status+')');return r};
+const fx=async(u,o)=>{let e;for(let i=0;i<3;i++){try{return await fetch(u,o)}catch(x){e=x;await new Promise(r=>setTimeout(r,250*(i+1)))}}throw e};
+const g=async p=>(await chk(await fx(DB+p+'.json'))).json();
+const put=async(p,v)=>chk(await fx(DB+p+'.json',{method:'PUT',body:JSON.stringify(v)}));
+const pat=async(p,v)=>chk(await fx(DB+p+'.json',{method:'PATCH',body:JSON.stringify(v)}));
+const del=async p=>chk(await fx(DB+p+'.json',{method:'DELETE'}));
+const post=async(p,v)=>(await(await chk(await fx(DB+p+'.json',{method:'POST',body:JSON.stringify(v)}))).json()).name;
+let LE='';const er=m=>{m=String(m);if(/Cannot read propert|Script error|ResizeObserver/i.test(m))return;if(m!=LE){LE=m;alert(m)}};
+window.addEventListener('unhandledrejection',e=>er(e.reason&&e.reason.message||e.reason));window.onerror=m=>er(m);
+const LS=(()=>{try{const t=window.localStorage;t.setItem('_t',1);t.removeItem('_t');return t}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const key=(a,b)=>[a,b].sort().join('_'),set=h=>{A.innerHTML=h;A.classList.remove('pg');void A.offsetWidth;A.classList.add('pg');bdg();if(A.querySelector('[data-kt]'))ktr()};
+const mem={},idb=new Promise(r=>{try{const q=indexedDB.open('vz',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const kget=async k=>{const d=await idb;if(!d)return mem[k]||[];return new Promise(r=>{const q=d.transaction('k').objectStore('k').get(k);q.onsuccess=()=>r(q.result||[]);q.onerror=()=>r([])})};
+const kset=async(k,v)=>{const d=await idb;if(!d){mem[k]=v;return}return new Promise((r,j)=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=r;t.onerror=()=>j(new Error('Penyimpanan HP penuh'))})};
+function go(f,...a){clearInterval(poll);poll=null;if(VR){VR.send=0;try{VR.rc.stop()}catch(e){}}if(AIR){try{AIR.abort()}catch(e){}AIR=null}try{speechSynthesis.cancel()}catch(e){}$('ov').style.display='none';f(...a)}
+function pick(acc,cb,max){PKT=Date.now();const i=document.createElement('input');i.type='file';i.accept=acc;i.onchange=()=>{const f=i.files[0];if(!f)return;if(acc[0]=='i'){const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,(max||600)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL('image/jpeg',.7))};im.onerror=()=>{URL.revokeObjectURL(u);alert('Foto tidak bisa dibaca')};im.src=u;return}const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)};i.click()}
+setInterval(()=>{if(me)pat('users/'+me,{last:Date.now()}).catch(()=>{})},10000);
+let CU='',BLK={mine:0,theirs:0},CT=0,BT=0,BM={},LKON=0,PKT=0,HID=0;
+const hp=v=>{let h=5381;for(const c of 'vz'+v)h=(h*33^c.charCodeAt(0))>>>0;return String(h)};
+/* ---------- AUTH ---------- */
+const au=h=>set(`<div class=au><div class=ac>${VZH()}${h}</div></div>`);
+function tp(){const e=$('p');e.type=e.type=='password'?'text':'password'}
+function welcome(){au(`<button class=pb onclick="go(reg)">DAFTAR</button><button class=pb onclick="go(login)">MASUK</button>`)}
+function reg(){au(`<input id=u placeholder="Username" autocapitalize=off autocomplete=username><input id=p type=password placeholder="Password" autocomplete=new-password onkeydown="if(event.key=='Enter')dr()"><button class=pb onclick=dr()>DAFTAR</button><button class=lk onclick="go(login)">MASUK</button>`)}
+async function dr(){const u=$('u').value.trim().toLowerCase(),p=$('p').value;if(!/^[a-z0-9_]{3,20}$/.test(u)||!p)return alert('USN 3-20 karakter (huruf kecil/angka/_), PW wajib');if(await g('users/'+u))return alert('USN sudah dipakai');await put('users/'+u,{pw:p,last:Date.now()});me=u;GW=1;LS.setItem('vz',JSON.stringify({u,p}));P={};au('<button class=pb onclick="go(su1)">LANJUTKAN</button>')}
+function login(){au(`<input id=u placeholder="Username" autocapitalize=off autocomplete=username><input id=p type=password placeholder="Password" autocomplete=current-password onkeydown="if(event.key=='Enter')dl()"><button class=pb onclick=dl()>MASUK</button><button class=lk onclick="go(reg)">DAFTAR</button>`)}
+async function dl(){const u=$('u').value.trim().toLowerCase(),d=await g('users/'+u);if(!d||d.pw!=$('p').value)return alert('USN/PW salah');me=u;GW=1;LS.setItem('vz',JSON.stringify({u,p:d.pw}));d.gender?menu():(P={},su1())}
+function su1(){au(`<div id=pv>${av(P.photo,me,100)}</div><button class=pb onclick="pick('image/*',d=>{P.photo=d;$('pv').innerHTML=av(d,me,100)},300)">PILIH FOTO</button><button class=pb onclick="go(su2)">LANJUTKAN</button>`)}
+function su2(){au(`<label><input type=radio name=g value=CEWEK> CEWEK</label><label><input type=radio name=g value=COWOK> COWOK</label><button class=pb onclick="P.gender=(document.querySelector('[name=g]:checked')||{}).value;if(!P.gender)return alert('Pilih gender');go(su3)">LANJUTKAN</button>`)}
+function su3(){au(`<input id=ag type=number placeholder="Umur" value="${P.age||''}"><button class=pb onclick="P.age=$('ag').value;if(!P.age)return alert('Isi umur');fin()">LANJUTKAN</button>`)}
+async function fin(){await pat('users/'+me,{photo:P.photo||'',gender:P.gender,age:P.age});menu()}
+/* ---------- MENU ---------- */
+function menu(){clearInterval(poll);npoll();if(GW){GW=0;setTimeout(guide,400)}set(`<div class=hd><span id=hav>${av((NU[me]||{}).photo,me,68)}</span>VATZAPS<small style="display:block;font-size:13px;color:#fff;cursor:default;margin-top:4px">${me}</small></div><div class=gr>`+[['users','👥','PENGGUNA|USERS','chats'],['grps','💬','GRUP|GROUPS','gchats'],['chans','📢','SALURAN|CHANNELS','cchats'],['stat','🕘','STATUS|STATUS'],['stk','🖼️','STIKER|STICKERS'],['vai','🤖','VATZAPS AI'],['pen','⚙️','PENGATURAN|SETTINGS'],['ncatat','','CATATAN|NOTES'],['kalku','','KALKULATOR|CALCULATOR'],['timr','','TIMER|TIMER'],['qrgen','','QR CODE'],['konv','','KONVERTER|CONVERTER'],['bhtml','','BUAT HTML|CREATE HTML'],['guide','','PANDUAN|GUIDE']].map(x=>`<button class=t onclick="go(${x[0]})"><span>${BL(x[0],46)}</span>${x[2].split('|')[0]}${x[2].includes('|')&&x[2].split('|')[0]!=x[2].split('|')[1]?'<em>('+x[2].split('|')[1]+')</em>':''}${x[3]?`<b class=bd data-k="${x[3]}"></b>`:''}</button>`).join('')+'</div>')}
+
+/* ---------- KONTAK TERSIMPAN (permanen di Firebase: contacts/<username>/s = tersimpan, x = waktu dihapus) ---------- */
+let KQ=Promise.resolve(),KSET=new Set(),KDEL={},KLU='';const ktmod=f=>KQ=KQ.then(f).catch(()=>{}),ktok=u=>/^[a-z0-9_]{3,20}$/.test(u||'')&&u!=me,KDN=new Set();
+async function ktload(force){if(KLU==me&&!force)return;const w=me,d=await g('contacts/'+w)||{};KSET=new Set(Object.keys(d.s||{}));KDEL=d.x||{};KLU=w;try{const o=await kget('ct_'+w);if(o.length){for(const u of o)if(ktok(u)&&!KSET.has(u)){await put('contacts/'+w+'/s/'+u,Date.now());KSET.add(u)}await kset('ct_'+w,[])}}catch(e){}}
+async function ktadd(l,t){await ktload();const w=me;let ch=0;for(const u of l){if(!ktok(u)||KSET.has(u))continue;if(t&&KDEL[u]&&t<=KDEL[u])continue;await put('contacts/'+w+'/s/'+u,Date.now());KSET.add(u);ch=1}if(ch)ktdraw()}
+const ktsave=(l,t)=>ktmod(()=>ktadd(l,t));
+function ktacon(d){if(!me)return;const p=CP,c=CU,w=me,ks=Object.keys(d).filter(k=>d[k]&&d[k].from!=w&&d[k].from!='VATZAPS AI'&&!KDN.has(p+'/'+k)&&((c&&d[k].from==c)||d[k].con));if(!ks.length)return;ks.forEach(k=>KDN.add(p+'/'+k));ktmod(async()=>{for(const k of ks){const m=d[k];await ktadd([c&&m.from==c?c:null,m.con],m.t)}})}
+function ktbtn(){document.querySelectorAll('[data-kt]').forEach(b=>{b.style.display=KSET.has(b.dataset.kt)?'none':'';b.textContent='SIMPAN KONTAK'})}
+function ktdraw(){ktbtn();const e=$('kt');if(!e)return;const a=[...KSET].sort((x,y)=>x.localeCompare(y));e.innerHTML=`<h4>KONTAK TERSIMPAN (${a.length})</h4>`+(a.map(u=>`<div class=m style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%">${av((NU[u]||{}).photo,u,40)}<b>${esc(u)}</b><button class=sb onclick="go(dm1,'${u}')">CHAT</button><button class=sb onclick="ktdel('${u}')">HAPUS</button></div>`).join('')||'<p style="color:#6b7b88">Belum ada kontak tersimpan. Kontak tersimpan otomatis saat seseorang mengirim chat atau membagikan kontak kepadamu.</p>')}
+const ktr=()=>ktmod(async()=>{try{await ktload(true)}catch(e){}ktdraw()});
+async function ktt(u){if(KSET.has(u))return ktdel(u);await ktmod(async()=>{try{await ktload();if(!ktok(u))return;await put('contacts/'+me+'/s/'+u,Date.now());KSET.add(u)}catch(e){er(e.message)}});ktdraw()}
+async function ktdel(u){if(!await confirm('Hapus '+u+' dari kontak tersimpan?'))return;await ktmod(async()=>{try{await ktload();const t=Date.now();await del('contacts/'+me+'/s/'+u);await put('contacts/'+me+'/x/'+u,t);KSET.delete(u);KDEL[u]=t}catch(e){er(e.message)}});ktdraw()}
+/* ---------- PENGGUNA ---------- */
+let AS={};
+async function users(){set(BK+`<h3>${BL('users',28)} SELURUH PENGGUNA APLIKASI VATZAPS</h3><div id=kt></div><div id=c></div><input id=q placeholder="CARI USERNAME" oninput=ul()><div id=l></div>`);AS={};ktr();g('blocks/'+me).then(b=>{BM=b||{};if($('l'))ul()}).catch(()=>{});if(Object.keys(NU).length){U={...NU};delete U[me];ul()}U=await g('users')||{};delete U[me];const S=await g('status')||{};AS={};for(const i in S)if(Date.now()-S[i].t<36e5)AS[S[i].u]=1;ul()}
+function ul(){if(!$('q')||!$('l')||!$('c'))return;const q=$('q').value.trim().toLowerCase(),k=Object.keys(U).filter(x=>x.includes(q)).sort((a,b)=>(b==q)-(a==q)||a.localeCompare(b));$('c').textContent='JUMLAH: '+Object.keys(U).length;$('l').innerHTML=k.map(x=>{const u=U[x],on=Date.now()-u.last<25000;return `<div class="m li" onclick="go(prof,'${x}')"><span class="rw ${AS[x]?'ring':''}">${av(u.photo,x,52)}${on?'<em class=dot></em>':''}</span><div class=lt><b>${esc(x)}${BM[x]?' (DIBLOKIR)':''}</b><small>${[u.gender,u.age].filter(Boolean).join(' · ')||'&nbsp;'}</small><button class=sb style="margin-top:6px" onclick="event.stopPropagation();cpu('${x}')">SALIN USERNAME</button><button class=sb style="margin:6px 0 0 6px" onclick="event.stopPropagation();go(dm1,'${x}')">CHAT</button><button class=sb style="margin:6px 0 0 6px" data-kt="${x}" onclick="event.stopPropagation();ktt('${x}')">SIMPAN KONTAK</button></div>${AS[x]?`<button class=sb onclick="event.stopPropagation();go(vs,'${x}')">LIHAT STATUS</button>`:''}<b class=bd data-p="chats/${key(me,x)}"></b></div>`}).join('')||'<p style="color:#6b7b88">'+(q?'Username tidak ditemukan':'Belum ada pengguna lain')+'</p>';bdg();ktbtn()}
+async function prof(u){const d=await g('users/'+u)||{},S=await g('status')||{},hs=Object.values(S).some(s=>s.u==u&&Date.now()-s.t<36e5),bl=await g('blocks/'+me+'/'+u);set(`<div class=bk><button onclick="go(users)">KEMBALI</button></div>`+`<div style="margin:14px 0 6px">${av(d.photo,u,120)}</div><h3 style="margin-top:6px">${esc(u)}</h3>${[d.gender,d.age].filter(Boolean).join(' · ')}<br>${Date.now()-d.last<25000?'<span style="color:#2ecc71;font-weight:600">● ONLINE</span>':'<span style="color:#6b7b88">● OFFLINE</span>'}<br><button onclick="go(dm1,'${u}')">KIRIM PESAN</button><button data-kt="${u}" onclick="ktt('${u}')">SIMPAN KONTAK</button><button onclick="cpu('${u}')">SALIN USERNAME</button><button onclick="pbk('${u}',${bl?0:1})">${bl?'BUKA BLOKIR':'BLOKIR'}</button>${hs?`<button onclick="go(vs,'${u}')">LIHAT STATUS</button>`:''}`)}
+async function dm1(u){const d=NU[u]||await g('users/'+u)||{};chat('chats/'+key(me,u),u,{bk:"prof,'"+u+"'",av:av(d.photo,u,48),u:u})}
+/* ---------- CHAT (DM, GRUP, SALURAN) ---------- */
+function chat(path,title,o){CQ='';RC.p='';MET={};TYR={};RN=0;TYT=0;CP=path;CO=o;CA=o.pa||null;CM={};RP='';LK=0;CS='';CU=o.u||'';BLK={mine:0,theirs:0};CT=-1;set(`<div class=bk><button onclick="go(${o.bk})">KEMBALI</button></div><div class=chh>${o.av||''}<h3>${esc(title)}</h3></div><div class=tb><button id=mt onclick=mtg()></button><button onclick=csb()>🔍 CARI PESAN</button><button id=aict onclick=aictg()></button></div><div id=sb style="display:none"><div class=row><input id=sq placeholder="Cari pesan…" oninput=csq() autocomplete=off><button class=snd onclick=csx()>TUTUP</button></div><div id=sn style="font-size:13px;color:#6b7b88;margin:2px 0 6px;text-align:left"></div></div>${o.top||''}<div id=bt></div><div id=ms></div><div id=ty style="min-height:18px;font-size:13px;color:#2b62ae"></div><div id=rp></div><div id=ir style="${o.ro?'display:none':''}"><div class=row><input id=t placeholder="Ketik pesan" autocomplete=off oninput=typ() onkeydown="if(event.key=='Enter')snd()"><button class=snd onclick=snd() >KIRIM</button></div><div class=row><button onclick=pimg(0)>FOTO</button><button onclick=pvid()>VIDEO</button><button onclick=stks()>STIKER</button></div><div class=row><button onclick=pimg(1)>FOTO 1X LIHAT</button><button onclick=vrec()>🎤 VOICE NOTE</button></div><div class=row><button onclick=pdoc()>📄 DOKUMEN</button><button onclick=ploc()>📍 LOKASI</button><button onclick=pcon()>👤 KONTAK</button></div></div>${o.mod?'<button onclick=delall()>HAPUS SEMUA PESAN</button>':''}`);mtu();bupd();ldc();aictl();ktr();if(CU)blk();poll=setInterval(ref,1500);ref()}
+function mtu(){mload();const b=$('mt');if(b)b.textContent=MU[CP]?'🔕 BUKA BISUKAN NOTIFIKASI':'🔔 BISUKAN NOTIFIKASI'}
+function mtg(){mload();if(MU[CP])delete MU[CP];else MU[CP]=1;msave();mtu();alert(MU[CP]?'Notifikasi chat ini dibisukan':'Bisukan dibuka, notifikasi chat ini aktif lagi')}
+async function ref(){if(LK)return;if(CU&&(BT=(BT+1)%4)==0)blk();if(CT<0)return;let d;try{d=await fch()}catch(e){return}try{MET=await g('chatmeta/'+CP.replace('/','_'))||{}}catch(e){}nrd(d);asv(d);ktacon(d);{const o={};for(const i in d)if(d[i]&&(d[i].t||0)>CT)o[i]=d[i];d=o}if(!$('ms'))return;tyupd();seenw(d);const s=JSON.stringify(d)+NV+CQ+JSON.stringify(MET.seen||{});if(s==CS)return;CS=s;CM=d;const k=Object.keys(d).filter(i=>mq(d[i]));$('ms').innerHTML=k.map(i=>mh(i,d[i])).join('');pprune(d);ppaint();ktbtn();const sn=$('sn');if(sn)sn.textContent=CQ?k.length+' hasil':'';if(k.length!=RN){RN=k.length;window.scrollTo(0,document.body.scrollHeight)}}
+function mh(id,m){const mine=m.from==me;let b=m.rep?`<i>↪ ${esc(m.rep)}</i><br>`:'';b+=`<b>${esc(m.from)}</b><br>`;if(m.text)b+=esc(m.text);if(m.ai)b+=`<br><button onclick="aisaym('${id}')">🔊 BACA</button>`;if(m.stk)b+=`<img class=stk src="${m.stk}">`+(mine?'':'<small style="cursor:default;color:#2ecc71">✓ tersimpan di stikermu</small><br>');
+if(m.img){if(m.once&&mine)b+='[FOTO 1X LIHAT]';else if(m.once&&!((m.v&&m.v[me])||VW.has(CP+'/'+id)))b+=`<button onclick="once('${id}')">LIHAT FOTO (1X)</button>`;else if(m.once)b+='[FOTO SUDAH DILIHAT]';else b+=`<img src="${m.img}">`}
+if(m.aud)b+=`<button onclick="vap('${id}')">🎤 PUTAR VOICE${m.dur?' ('+vfd(m.dur)+')':''}</button>`;if(m.vid)b+=`<button onclick="vp('${m.vid}')">▶ PUTAR VIDEO</button>`;if(m.ch)b+=`<button onclick="go(chan,'${m.ch}')">BUKA SALURAN: ${esc(m.chn)}</button>`;
+if(m.doc)b+=`<button onclick="dlf('${id}')">📄 ${esc(m.fn||'Dokumen')}${m.sz?' ('+fsz(+m.sz)+')':''}</button>`;
+if(m.loc&&isFinite(m.loc.la)&&isFinite(m.loc.lo))b+=`<button onclick="oml(${+m.loc.la},${+m.loc.lo})">📍 LIHAT LOKASI</button><br><small>${(+m.loc.la).toFixed(5)}, ${(+m.loc.lo).toFixed(5)}</small>`;
+if(m.con&&/^[a-z0-9_]{3,20}$/.test(m.con))b+=`<div style="display:flex;align-items:center;gap:8px;margin:6px 0">${av((NU[m.con]||{}).photo,m.con,40)}<b>👤 ${esc(m.con)}</b></div>${mine?'':'<small style="cursor:default;color:#2ecc71">✓ tersimpan di kontakmu</small><br>'}<button onclick="go(dm1,'${m.con}')">CHAT DENGAN ${esc(m.con)}</button>${m.con==me?'':`<button data-kt="${m.con}" onclick="ktt('${m.con}')">SIMPAN KONTAK</button>`}`;
+const rc={};if(m.rx)for(const u in m.rx){const e=m.rx[u];if(RXE.includes(e))rc[e]=(rc[e]||0)+1}
+const rxh=Object.keys(rc).map(e=>`<span class="rxc${m.rx[me]==e?' on':''}" onclick="rxs('${id}','${e}')">${e} ${rc[e]}</span>`).join('');
+let tk='';if(mine&&!m.ai){if(String(id).slice(0,3)=='tmp')tk='🕓';else{const sn=MET.seen||{},n=Object.keys(sn).filter(u=>u!=me&&(+sn[u]||0)>=(m.t||0)).length;tk=n?`<span style="color:#0a74ff">✓✓${CU?'':' '+n}</span>`:'✓'}}
+const a=m.ai?AILOGO(36):CA?av(CA.photo,CA.name,36):av((NU[m.from]||{}).photo,m.from,36);return `<div class="mr ${mine?'mine':''}">${a}<div class="m ${mine?'me':''}${m.stk?' sk':''}">${b}<br>${rxh}<small>${tk}</small> <small onclick="act('${id}')">▼ MENU</small><div id=x${id} class=am></div></div></div>`}
+function cl(){LK=0;CS='';RC.n=3;document.querySelectorAll('.am').forEach(e=>{e.innerHTML=''});ref()}
+async function snd(){if(!canSend())return;const t=$('t').value.trim();if(!t)return;$('t').value='';TYT=0;put('chatmeta/'+CP.replace('/','_')+'/typ/'+me,0).catch(()=>{});const m={from:me,text:t,t:Date.now(),rep:RP||null},p=CP;RP='';$('rp').innerHTML='';if(AIT.test(t))aiunlock();sendp(p,m,()=>{if(AIT.test(t))aiask(t,p)})}
+const VW=new Set((()=>{try{return JSON.parse(LS.getItem('vzvw')||'[]')}catch(e){return[]}})());
+function vsave(){try{LS.setItem('vzvw',JSON.stringify([...VW].slice(-500)))}catch(e){}}
+function vmark(id){VW.add(CP+'/'+id);vsave()}
+function vunmark(id){VW.delete(CP+'/'+id);vsave()}
+async function mput(id,d){const C=3e6,n=Math.ceil(d.length/C);try{await Promise.all(Array.from({length:n},(_,i)=>put('media/'+id+'/p'+i,d.slice(i*C,(i+1)*C))));await put('media/'+id+'/n',n)}catch(e){del('media/'+id).catch(()=>{});throw e}}
+async function mget(id){const m=await g('media/'+id)||{};if(m.d)return m.d;let r='';for(let i=0;i<(m.n||0);i++)r+=m['p'+i]||'';return r}
+/* ---------- BUAT HTML (alat baru): salinan aplikasi dengan nama dan tema warna sendiri ---------- */
+ICO.bhtml='<path d="M16 14l-7 6 7 6M24 14l7 6-7 6M22 11l-4 18" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+const HNOW='VATZ'+'APS';
+const HORI='VATZ'+'APS',HPAL=[['Merah','ff3b30'],['Oranye','ff9500'],['Kuning','ffcc00'],['Emas','d4a017'],['Lime','8bc34a'],['Hijau','2ecc71'],['Hijau Tua','0b8a42'],['Zaitun','808000'],['Tosca','14b8a6'],['Cyan','00bcd4'],['Biru Langit','00a2ff'],['Biru','0a74ff'],['Biru Tua','0b3d91'],['Nila','5b3cff'],['Ungu','8e44ad'],['Violet','a855f7'],['Magenta','e91e63'],['Pink','ff6fa5'],['Salmon','ff7a59'],['Marun','800000'],['Coklat','8d5524'],['Abu-abu','6b7b88'],['Perak','b0bec5'],['Hitam','111111']];
+const HBP=[['Putih','ffffff'],['Abu Muda','f1f3f5'],['Krem','faf3e0'],['Kuning Muda','fff8c5'],['Hijau Muda','e6f8ec'],['Biru Muda','e3f1ff'],['Ungu Muda','f0e8ff'],['Pink Muda','ffe6ef'],['Abu Gelap','2b2f36'],['Biru Tua','0b2f4a'],['Hijau Tua','0b3d2b'],['Hitam','111111']];
+let HC='0a74ff',HB='ffffff',HOUT='',HNM='';
+function h2hsl(x){const r=parseInt(x.slice(0,2),16)/255,g=parseInt(x.slice(2,4),16)/255,b=parseInt(x.slice(4,6),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!=mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx==r?(g-b)/d+(g<b?6:0):mx==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+function hsl2h(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')}
+/* Mengubah semua warna keluarga biru (tema asli) menjadi warna pilihan. Warna lain (putih, hitam, abu, hijau, merah) tidak diubah. */
+function hthm(src,c){const t=h2hsl(c),H=t[0],S=t[1],Lc=Math.min(.7,Math.max(.06,t[2]));return src.replace(/([^&\w#]|^)#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})(?![0-9a-zA-Z_])/g,(m,p,x)=>{let al='';if(x.length==8){al=x.slice(6);x=x.slice(0,6)}else if(x.length==4){al=x[3]+x[3];x=x[0]+x[0]+x[1]+x[1]+x[2]+x[2]}else if(x.length==3)x=x[0]+x[0]+x[1]+x[1]+x[2]+x[2];const q=h2hsl(x),h=q[0],s=q[1],l=q[2];if(h<185||h>262||s<.25)return m;let nl=l;if(l>=.2&&l<=.75)nl=Math.min(.85,Math.max(.04,l*Lc/.52));return p+'#'+hsl2h(((H+(h-212))%360+360)%360,Math.min(1,s*S),nl)+al})}
+function hsrc(){const st=document.head.querySelector('style'),ss=[...document.scripts].filter(s=>!s.src).sort((a,b)=>b.textContent.length-a.textContent.length)[0];if(!st||!ss)return'';return'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+HNOW+'</title><style>'+st.textContent+'</style></head><body><dialog id=dlg><form method=dialog><p id=dm></p><div class=db><button type=submit value=no class=no id=dn>BATAL</button><button type=submit value=ok id=dk>OK</button></div></form></dialog><div id=nt></div><div id=a></div><div id=ov></div><div id=lk></div><script>\n'+ss.textContent+'\n</scr'+'ipt></body></html>'}
+function hnm(){const n=($('hn').value||'').replace(/[^A-Za-z0-9 ._-]/g,'').replace(/\s+/g,' ').trim().toUpperCase().slice(0,20);if(n.length<2){alert('Isi MASUKKAN NAMA dulu (huruf atau angka, minimal 2 karakter)');return''}if(n==HORI||n==HNOW){alert('Nama harus berbeda dari '+HNOW);return''}return n}
+function hdk(x){return .299*parseInt(x.slice(0,2),16)+.587*parseInt(x.slice(2,4),16)+.114*parseInt(x.slice(4,6),16)<140}
+function hbpick(c){HB=c;document.querySelectorAll('.hb').forEach(b=>{b.style.boxShadow=b.dataset.c==c?'0 0 0 3px #1b2733':'none'});const cc=$('hbc');if(cc)cc.value='#'+c;hprev()}
+function hsw(cls,list,fn){return`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px">${list.map(x=>`<button class="${cls}" data-c="${x[1]}" title="${x[0]}" onclick="${fn}('${x[1]}')" style="background:#${x[1]}!important;background-image:none!important;border:1px solid #c9d8e3;height:40px;padding:0;margin:0;border-radius:12px"></button>`).join('')}</div>`}
+function hprev(){const e=$('hv'),i=$('hn');if(!e||!i)return;const n=(i.value.replace(/[^A-Za-z0-9 ._-]/g,'').trim().toUpperCase()||'NAMA APLIKASI').slice(0,20);e.style.background='#'+HB;e.innerHTML=`<div style="background:#${HC};color:#fff;border-radius:10px;padding:14px;font-size:20px;font-weight:900;letter-spacing:1px">${esc(n)}</div><div style="margin-top:8px;font-size:12px;color:${hdk(HB)?'#fff':'#1b2733'}">Contoh tampilan: warna background dan warna lainnya</div>`}
+function hpick(c){HC=c;document.querySelectorAll('.hs').forEach(b=>{b.style.boxShadow=b.dataset.c==c?'0 0 0 3px #1b2733':'none'});const cc=$('hcc');if(cc)cc.value='#'+c;hprev()}
+function hnote(){return`<div style="background:#fff4e5;border:2px solid #ff9500;border-radius:14px;padding:12px;margin:12px 0;text-align:left;color:#7a3e00;font-size:13px;line-height:1.5"><b style="font-size:14px">⚠️ CATATAN PENTING</b><ol style="margin:6px 0 6px 18px;padding:0;font-weight:800"><li>DILARANG MENJUAL APLIKASI KARENA APLIKASI ${HORI} GRATIS</li><li>DILARANG MENGUBAH STRUKTUR KODE</li></ol><b>WAJIB DIPATUHI</b></div>`}
+function hguide(){const st='margin:16px 0 8px;font-size:13px;font-weight:900;letter-spacing:.5px;color:#0a74ff';return`<p style="${st}">CARA PAKAI BUAT HTML</p><ol style="margin:0 0 0 18px;padding:0;font-size:13px;line-height:1.6;color:#44566a;text-align:left"><li>Di menu utama ketuk <b>BUAT HTML</b>.</li><li>Isi kolom <b>MASUKKAN NAMA</b> dengan nama aplikasimu.</li><li>Di <b>PILIH WARNA</b> pilih 2 warna: <b>WARNA BACKGROUND</b> (latar aplikasi) dan <b>WARNA LAINNYA</b> (tombol, judul, ikon). Ketuk kotak WARNA LAIN untuk semua warna.</li><li>Ketuk tombol <b>BUAT HTML</b>. HTML aplikasi dengan nama dan tema barumu dibuat otomatis.</li><li>Centang pernyataan CATATAN PENTING, lalu ketuk <b>DOWNLOAD HTML</b>.</li><li>Buka file hasil unduhan di browser HP atau komputer.</li></ol>${hnote()}`}
+function bhtml(){HOUT='';set(BK+`<h3>${BL('bhtml',28)} BUAT HTML ${HORI}</h3><p style="margin:4px 0 0;color:#6b7b88;font-size:13px">Buat salinan aplikasi dengan nama dan tema warna milikmu.</p>`+hnote()+`<div style="text-align:left"><b>MASUKKAN NAMA</b><input id=hn placeholder="Contoh: CHATKU" maxlength=20 autocomplete=off oninput="hprev()"><p style="margin:14px 0 4px"><b>PILIH WARNA</b> (pilih 2 warna)</p><p style="margin:8px 0;font-size:13px"><b>1. WARNA BACKGROUND</b></p>${hsw('hb',HBP,'hbpick')}<label style="display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:13px">WARNA LAIN (SEMUA WARNA): <input type=color id=hbc value="#ffffff" oninput="hbpick(this.value.slice(1))" style="width:56px;height:40px;padding:2px"></label><p style="margin:14px 0 8px;font-size:13px"><b>2. WARNA LAINNYA</b> (tombol, judul, ikon)</p>${hsw('hs',HPAL,'hpick')}<label style="display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:13px">WARNA LAIN (SEMUA WARNA): <input type=color id=hcc value="#0a74ff" oninput="hpick(this.value.slice(1))" style="width:56px;height:40px;padding:2px"></label><div id=hv style="margin:12px 0;border-radius:14px;padding:14px;border:1px solid #c9d8e3;text-align:center"></div></div><button onclick="hgen()" style="width:100%">BUAT HTML</button><div id=hr></div>`+hguide());hpick(HC);hbpick(HB)}
+function hgen(){const nm=hnm();if(!nm)return;let s=hsrc();if(!s)return alert('Kode aplikasi tidak terbaca di browser ini');const re=new RegExp('(^|[^A-Za-z0-9_])'+HNOW.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z0-9_])','g');s=s.replace(re,(m,p)=>p+nm);s=hthm(s,HC);const dk=hdk(HB);let css='body{background:#'+HB+'!important;color:'+(dk?'#fff':'#1b2733')+'}';if(dk)css+='h2,h3,h4,p,label,small{color:#fff!important}';s=s.replace('</style>',()=>css+'</style>');s=s.replace(/const HNOW=[^;]*;/,()=>"const HNOW='"+nm+"';");HNM=nm;HOUT=s.replace('<!DOCTYPE html>',()=>'<!DOCTYPE html>\n<!-- Dibuat dengan BUAT HTML dari aplikasi '+HORI+'. CATATAN PENTING: 1) DILARANG MENJUAL APLIKASI KARENA APLIKASI '+HORI+' GRATIS. 2) DILARANG MENGUBAH STRUKTUR KODE. WAJIB DIPATUHI. -->');$('hr').innerHTML=`<div style="border:1px solid #d5e0e8;border-radius:16px;overflow:hidden;background:#${HB};margin:12px 0;text-align:left;padding:10px"><div style="background:#${HC};color:#fff;padding:16px;border-radius:12px;font-size:20px;font-weight:900;letter-spacing:1px">${esc(nm)}</div><div style="padding:10px 2px 2px;font-size:13px;color:${dk?'#fff':'#44566a'}">HTML aplikasi <b>${esc(nm)}</b> sudah jadi. Ukuran sekitar ${Math.round(HOUT.length/1024)} KB. Background #${HB}, warna lainnya #${HC}.</div></div><label style="display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:13px;margin:8px 0"><input type=checkbox id=hok style="width:auto;margin-top:3px"><span>Saya mematuhi CATATAN PENTING: tidak menjual aplikasi dan tidak mengubah struktur kode.</span></label><button onclick="hdl()" style="width:100%">⬇️ DOWNLOAD HTML</button><button onclick="hcp()" style="width:100%">SALIN KODE HTML</button><textarea id=ho readonly rows=6 style="font-size:11px;font-family:monospace"></textarea>${hapk()}`;$('ho').value=HOUT;$('hr').scrollIntoView({behavior:'smooth'})}
+function hapk(){const st='margin:0 0 8px;font-size:13px;font-weight:900;letter-spacing:.5px;color:#0a74ff';return`<div style="background:#f4f8fb;border:1px solid #d5e0e8;border-radius:16px;padding:12px;margin:16px 0;text-align:left"><p style="${st}">BUAT APLIKASI PAKE WEB INI</p><div style="background:#fff;border:1px solid #d5e0e8;border-radius:12px;padding:10px;font-size:13px;word-break:break-all;font-weight:700">https://rfweb2apk.rfdevv.com/</div><button onclick="hweb()" style="width:100%;margin:8px 0">SALIN WEB</button><p style="margin:10px 0 6px;font-size:13px;font-weight:900">LANGKAH-LANGKAH</p><ol style="margin:0 0 0 18px;padding:0;font-size:13px;line-height:1.6;color:#44566a"><li>Centang CATATAN PENTING di atas, lalu ketuk <b>DOWNLOAD HTML</b>.</li><li>Ketuk <b>SALIN WEB</b>, lalu tempel alamatnya di browser.</li><li>Di RFBuilder pilih <b>Upload HTML</b> dan pilih file HTML yang tadi diunduh.</li><li>Isi <b>Nama Aplikasi</b> dan <b>Package Name</b> (huruf kecil, angka, titik. Contoh: com.chatku.app).</li><li>Upload icon (PNG/JPG, minimal 512x512 px).</li><li>Centang izin yang dibutuhkan (internet, kamera, mikrofon, penyimpanan), lalu pilih orientasi layar.</li><li>Ketuk <b>Build APK Sekarang</b> dan tunggu sekitar 30 sampai 60 detik.</li><li>Unduh APK, lalu install di HP.</li></ol><p style="margin:10px 0 0;font-size:12px;color:#6b7b88">RFBuilder adalah situs pihak lain. Ada batas build per hari untuk pengguna gratis.</p></div>`}
+async function hweb(){const u='https://rfweb2apk.rfdevv.com/';try{await navigator.clipboard.writeText(u);alert('Alamat web disalin')}catch(e){prompt('Salin alamat web ini:',u)}}
+function hdl(){if(!HOUT)return;if(!$('hok')||!$('hok').checked)return alert('Centang dulu pernyataan CATATAN PENTING');const b=new Blob([HOUT],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(HNM.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'aplikasi')+'.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function hcp(){if(!HOUT)return;if(!$('hok')||!$('hok').checked)return alert('Centang dulu pernyataan CATATAN PENTING');try{await navigator.clipboard.writeText(HOUT);alert('Kode HTML disalin')}catch(e){const t=$('ho');t.select();alert('Tekan dan tahan lalu pilih SALIN')}}
+
+/* ---------- TOOLS BARU: CATATAN, KALKULATOR, TIMER + STOPWATCH, QR CODE ---------- */
+ICO.ncatat='<path d="M12 9h16a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H12z" fill="#fff"/><path d="M16 16h9M16 21h9M16 26h5" stroke="#0a74ff" stroke-width="2" stroke-linecap="round"/>';
+ICO.kalku='<rect x="11" y="9" width="18" height="22" rx="3" fill="#fff"/><rect x="14" y="12" width="12" height="5" rx="1" fill="#0a74ff"/><circle cx="16" cy="22" r="1.6" fill="#0a74ff"/><circle cx="20" cy="22" r="1.6" fill="#0a74ff"/><circle cx="24" cy="22" r="1.6" fill="#0a74ff"/><circle cx="16" cy="27" r="1.6" fill="#0a74ff"/><circle cx="20" cy="27" r="1.6" fill="#0a74ff"/><circle cx="24" cy="27" r="1.6" fill="#0a74ff"/>';
+ICO.timr='<circle cx="20" cy="22" r="9" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M20 22v-5M17 10h6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>';
+ICO.qrgen='<rect x="10" y="10" width="9" height="9" fill="#fff"/><rect x="21" y="10" width="9" height="9" fill="#fff"/><rect x="10" y="21" width="9" height="9" fill="#fff"/><rect x="12.5" y="12.5" width="4" height="4" fill="#0a74ff"/><rect x="23.5" y="12.5" width="4" height="4" fill="#0a74ff"/><rect x="12.5" y="23.5" width="4" height="4" fill="#0a74ff"/><rect x="22" y="22" width="3.5" height="3.5" fill="#fff"/><rect x="26.5" y="26.5" width="3.5" height="3.5" fill="#fff"/>';
+/* QRCode for JavaScript (c) 2009 Kazuhiko Arase, MIT license, http://www.d-project.com/. QR Code is a registered trademark of DENSO WAVE INCORPORATED. */
+const QRC=(()=>{const F={},M={};const req=n=>{n=n.replace('./','');if(!M[n]){const m={exports:{}};M[n]=m;F[n](m,m.exports,req)}return M[n].exports};
+F['QRMode']=function(module,exports,require){module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+};
+F['QRMaskPattern']=function(module,exports,require){module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+};
+F['QRErrorCorrectLevel']=function(module,exports,require){module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+};
+F['QRMath']=function(module,exports,require){var QRMath = {
+	glog : function(n) {
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		return QRMath.LOG_TABLE[n];
+	},
+	gexp : function(n) {
+		while (n < 0) {
+			n += 255;
+		}
+		while (n >= 256) {
+			n -= 255;
+		}
+		return QRMath.EXP_TABLE[n];
+	},
+	EXP_TABLE : new Array(256),
+	LOG_TABLE : new Array(256)
+};
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+module.exports = QRMath;
+};
+F['QRPolynomial']=function(module,exports,require){var QRMath = require('./QRMath');
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+	var offset = 0;
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+QRPolynomial.prototype = {
+	get : function(index) {
+		return this.num[index];
+	},
+	getLength : function() {
+		return this.num.length;
+	},
+	multiply : function(e) {
+		var num = new Array(this.getLength() + e.getLength() - 1);
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+		return new QRPolynomial(num, 0);
+	},
+	mod : function(e) {
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+		var num = new Array(this.getLength() );
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+module.exports = QRPolynomial;
+};
+F['QRBitBuffer']=function(module,exports,require){function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+QRBitBuffer.prototype = {
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	getLengthInBits : function() {
+		return this.length;
+	},
+	putBit : function(bit) {
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+		this.length++;
+	}
+};
+module.exports = QRBitBuffer;
+};
+F['QR8bitByte']=function(module,exports,require){var QRMode = require('./QRMode');
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+QR8bitByte.prototype = {
+	getLength : function() {
+		return this.data.length;
+	},
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+module.exports = QR8bitByte;
+};
+F['QRRSBlock']=function(module,exports,require){var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+QRRSBlock.RS_BLOCK_TABLE = [
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+	var length = rsBlock.length / 3;
+	var list = [];
+	for (var i = 0; i < length; i++) {
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	return list;
+};
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+module.exports = QRRSBlock;
+};
+F['QRUtil']=function(module,exports,require){var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+var QRUtil = {
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+    getBCHDigit : function(data) {
+        var digit = 0;
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+        return digit;
+    },
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+    getMask : function(maskPattern, i, j) {
+        switch (maskPattern) {
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+        var a = new QRPolynomial([1], 0);
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+        return a;
+    },
+    getLengthInBits : function(mode, type) {
+        if (1 <= type && type < 10) {
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+        } else if (type < 27) {
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+        } else if (type < 41) {
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+    getLostPoint : function(qrCode) {
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount; col++) {
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+                for (var r = -1; r <= 1; r++) {
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+                    for (var c = -1; c <= 1; c++) {
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+        var darkCount = 0;
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+        return lostPoint;       
+    }
+};
+module.exports = QRUtil;
+};
+F['index']=function(module,exports,require){var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+QRCode.prototype = {
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	make : function() {
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	makeImpl : function(test, maskPattern) {
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		for (var row = 0; row < this.moduleCount; row++) {
+			this.modules[row] = new Array(this.moduleCount);
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+		this.mapData(this.dataCache, maskPattern);
+	},
+	setupPositionProbePattern : function(row, col)  {
+		for (var r = -1; r <= 7; r++) {
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			for (var c = -1; c <= 7; c++) {
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	getBestMaskPattern : function() {
+		var minLostPoint = 0;
+		var pattern = 0;
+		for (var i = 0; i < 8; i++) {
+			this.makeImpl(true, i);
+			var lostPoint = QRUtil.getLostPoint(this);
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+		return pattern;
+	},
+	createMovieClip : function(target_mc, instance_name, depth) {
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+		this.make();
+		for (var row = 0; row < this.modules.length; row++) {
+			var y = row * cs;
+			for (var col = 0; col < this.modules[row].length; col++) {
+				var x = col * cs;
+				var dark = this.modules[row][col];
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		return qr_mc;
+	},
+	setupTimingPattern : function() {
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	setupPositionAdjustPattern : function() {
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		for (var i = 0; i < pos.length; i++) {
+			for (var j = 0; j < pos.length; j++) {
+				var row = pos[i];
+				var col = pos[j];
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				for (var r = -2; r <= 2; r++) {
+					for (var c = -2; c <= 2; c++) {
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	setupTypeNumber : function(test) {
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	setupTypeInfo : function(test, maskPattern) {
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+		for (var v = 0; v < 15; v++) {
+			mod = (!test && ( (bits >> v) & 1) === 1);
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+		for (var h = 0; h < 15; h++) {
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+		this.modules[this.moduleCount - 8][8] = (!test);
+	},
+	mapData : function(data, maskPattern) {
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+			if (col === 6) col--;
+			while (true) {
+				for (var c = 0; c < 2; c++) {
+					if (this.modules[row][col - c] === null) {
+						var dark = false;
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+						if (mask) {
+							dark = !dark;
+						}
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+				row += inc;
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+	}
+};
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	var buffer = new QRBitBuffer();
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+	while (true) {
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+QRCode.createBytes = function(buffer, rsBlocks) {
+	var offset = 0;
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	for (var r = 0; r < rsBlocks.length; r++) {
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		dcdata[r] = new Array(dcCount);
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+	}
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+	var data = new Array(totalCodeCount);
+	var index = 0;
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+	return data;
+};
+module.exports = QRCode;
+};
+return{QRCode:req('index'),ECL:req('QRErrorCorrectLevel')}})();
+/* ===== CATATAN PRIBADI (tersimpan di HP/browser ini) ===== */
+let XNE='';
+const xnget=()=>{try{const a=JSON.parse(LS.getItem('vzn_'+me)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}},xnset=a=>{try{LS.setItem('vzn_'+me,JSON.stringify(a))}catch(e){alert('Penyimpanan HP penuh, catatan tidak tersimpan')}};
+function ncatat(){XNE='';set(BK+`<h3>${BL('ncatat',28)} CATATAN PRIBADI</h3><p style="margin:4px 0 8px;color:#6b7b88;font-size:13px">Catatan hanya tersimpan di HP atau browser ini.</p><textarea id=cx_t rows=4 placeholder="Tulis catatan…"></textarea><button id=cx_b onclick="xnadd()" style="width:100%">SIMPAN CATATAN</button><input id=cx_q placeholder="CARI CATATAN" autocomplete=off oninput="xnlist()"><div id=cx_l></div>`);xnlist()}
+function xnadd(){const t=$('cx_t').value.trim();if(!t)return alert('Tulis catatannya dulu');const a=xnget();if(XNE){const n=a.find(x=>x.id==XNE);if(n){n.x=t;n.u=Date.now()}}else a.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),x:t,u:Date.now()});xnset(a);XNE='';$('cx_t').value='';$('cx_b').textContent='SIMPAN CATATAN';xnlist()}
+function xnlist(){const l=$('cx_l');if(!l)return;const q=(($('cx_q')||{}).value||'').trim().toLowerCase(),a=xnget().filter(n=>n.x.toLowerCase().includes(q));l.innerHTML=a.map(n=>`<div class=m style="text-align:left;max-width:100%"><div style="white-space:pre-wrap;word-break:break-word">${esc(n.x)}</div><small style="color:#6b7b88">${new Date(n.u).toLocaleString('id-ID')}</small><br><button class=sb onclick="xnedit('${n.id}')">EDIT</button><button class=sb onclick="xncopy('${n.id}')">SALIN</button><button class=sb onclick="xndel('${n.id}')">HAPUS</button></div>`).join('')||`<p style="color:#6b7b88">${q?'Catatan tidak ditemukan':'Belum ada catatan'}</p>`}
+function xnedit(id){const n=xnget().find(x=>x.id==id);if(!n)return;XNE=id;$('cx_t').value=n.x;$('cx_b').textContent='SIMPAN PERUBAHAN';$('cx_t').focus();window.scrollTo(0,0)}
+async function xncopy(id){const n=xnget().find(x=>x.id==id);if(!n)return;try{await navigator.clipboard.writeText(n.x);alert('Catatan disalin')}catch(e){alert('Gagal menyalin')}}
+async function xndel(id){if(!await confirm('Hapus catatan ini?'))return;xnset(xnget().filter(x=>x.id!=id));if(XNE==id){XNE='';$('cx_t').value='';$('cx_b').textContent='SIMPAN CATATAN'}xnlist()}
+/* ===== KALKULATOR ===== */
+let XKE='',XKH=[];
+function xkev(s){s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');let o=0;for(const c of s){if(c=='(')o++;else if(c==')')o--}s+=')'.repeat(Math.max(0,o));let i=0;const ex=()=>{let v=tm();while(s[i]=='+'||s[i]=='-'){const p=s[i++],r=tm();v=p=='+'?v+r:v-r}return v},tm=()=>{let v=un();while(s[i]=='*'||s[i]=='/'){const p=s[i++],r=un();v=p=='*'?v*r:v/r}return v},un=()=>{if(s[i]=='-'){i++;return-un()}if(s[i]=='+'){i++;return un()}return pc()},pc=()=>{let v=at();while(s[i]=='%'){i++;v/=100}return v},at=()=>{if(s[i]=='('){i++;const v=ex();if(s[i]!=')')throw 0;i++;return v}const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return parseFloat(m[0])};const v=ex();if(i<s.length)throw 0;return v}
+const xkfmt=v=>!isFinite(v)?null:String(parseFloat(v.toPrecision(12)));
+function kalku(){XKE='';const B=[['C','⌫','(',')'],['7','8','9','÷'],['4','5','6','×'],['1','2','3','−'],['0','.','%','+']];set(BK+`<h3>${BL('kalku',28)} KALKULATOR</h3><div style="background:#fff;border:1px solid #d5e0e8;border-radius:14px;padding:12px;margin:8px 0;text-align:right;min-height:84px"><div id=kx_e style="font-size:28px;font-weight:700;word-break:break-all;color:#1b2733">0</div><div id=kx_r style="font-size:16px;color:#6b7b88;min-height:22px"></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${B.flat().map(k=>{const op='C⌫()÷×−+%'.includes(k);return`<button onclick="xkp('${k}')" style="margin:0;padding:16px 0;font-size:22px;${op?'':'background:#e6f0f7!important;background-image:none!important;color:#1b2733!important;border:1px solid #c9d8e3!important;box-shadow:none!important;'}">${k}</button>`}).join('')}</div><button onclick="xkp('=')" style="width:100%;margin:8px 0 0;padding:16px 0;font-size:24px">=</button><h4>RIWAYAT</h4><div id=kx_h></div>`);xkdraw()}
+function xkp(k){if(k=='C')XKE='';else if(k=='⌫')XKE=XKE.slice(0,-1);else if(k=='='){if(!XKE)return;try{const r=xkfmt(xkev(XKE));if(r===null)throw 0;XKH.unshift(XKE+' = '+r);XKH=XKH.slice(0,8);XKE=r}catch(e){$('kx_r').textContent='Rumus tidak valid';return}}else{const op='÷×−+',l=XKE.slice(-1);if(op.includes(k)&&op.includes(l))XKE=XKE.slice(0,-1);if(op.includes(k)&&!XKE&&k!='−')return;XKE+=k}xkdraw()}
+function xkdraw(){const e=$('kx_e');if(!e)return;e.textContent=XKE||'0';let r='';if(XKE&&/[÷×−+%]/.test(XKE.slice(1))){try{const v=xkfmt(xkev(XKE));if(v!==null)r='= '+v}catch(x){}}$('kx_r').textContent=r;$('kx_h').innerHTML=XKH.map(h=>`<div class=m style="text-align:right;max-width:100%">${esc(h)}</div>`).join('')||'<p style="color:#6b7b88">Belum ada riwayat</p>'}
+/* ===== TIMER + STOPWATCH ===== */
+let XS={run:0,t0:0,acc:0,laps:[]},XM={run:0,end:0,left:0},XTI=null;
+const xtf=(ms,c)=>{const t=Math.max(0,ms),m=Math.floor(t/6e4),s=Math.floor(t%6e4/1e3),d=Math.floor(t%1e3/10),p=n=>String(n).padStart(2,'0');return p(m)+':'+p(s)+(c?'.'+p(d):'')};
+const xtms=()=>XS.acc+(XS.run?Date.now()-XS.t0:0),xtleft=()=>XM.run?XM.end-Date.now():XM.left;
+function xtbeep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),n=a.currentTime;[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.25;o.start(n+d);o.stop(n+d+.25)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
+function xtstart(){if(!XTI)XTI=setInterval(xttick,100)}
+function xttick(){if(XM.run&&Date.now()>=XM.end){XM.run=0;XM.left=0;xtbeep();alert('WAKTU TIMER HABIS')}if(!XS.run&&!XM.run){clearInterval(XTI);XTI=null}xtdraw()}
+function timr(){set(BK+`<h3>${BL('timr',28)} TIMER DAN STOPWATCH</h3><h4>STOPWATCH</h4><div id=tx_sd style="font-size:44px;font-weight:800;margin:6px 0;font-variant-numeric:tabular-nums">00:00.00</div><div style="display:flex;gap:8px"><button id=tx_sb onclick="xtsw()" style="flex:1;margin:0"></button><button onclick="xtlap()" style="flex:1;margin:0">PUTARAN</button><button onclick="xtsr()" style="flex:1;margin:0">RESET</button></div><div id=tx_sl></div><h4 style="margin-top:22px">TIMER</h4><div id=tx_td style="font-size:44px;font-weight:800;margin:6px 0;font-variant-numeric:tabular-nums">00:00</div><div style="display:flex;gap:8px;justify-content:center;align-items:center"><input id=tx_m type=number min=0 max=999 placeholder="Menit" inputmode=numeric style="width:90px;text-align:center"><b>:</b><input id=tx_s type=number min=0 max=59 placeholder="Detik" inputmode=numeric style="width:90px;text-align:center"></div><div style="display:flex;gap:8px;margin:6px 0"><button onclick="xtpre(1)" style="flex:1;margin:0">1 MENIT</button><button onclick="xtpre(5)" style="flex:1;margin:0">5 MENIT</button><button onclick="xtpre(10)" style="flex:1;margin:0">10 MENIT</button></div><div style="display:flex;gap:8px"><button id=tx_tb onclick="xttm()" style="flex:1;margin:0"></button><button onclick="xttr()" style="flex:1;margin:0">RESET</button></div><p style="color:#6b7b88;font-size:13px">Timer berbunyi dan bergetar saat habis, bahkan kalau kamu pindah halaman.</p>`);xtdraw()}
+function xtdraw(){const sd=$('tx_sd');if(!sd)return;sd.textContent=xtf(xtms(),1);$('tx_sb').textContent=XS.run?'JEDA':(XS.acc?'LANJUT':'MULAI');$('tx_sl').innerHTML=XS.laps.map((l,i)=>`<div class=m style="max-width:100%;display:flex;justify-content:space-between"><b>Putaran ${XS.laps.length-i}</b><span>${xtf(l,1)}</span></div>`).join('');const l=xtleft();$('tx_td').textContent=xtf(XM.run||XM.left?Math.ceil(l/1e3)*1e3:0);$('tx_tb').textContent=XM.run?'JEDA':(XM.left?'LANJUT':'MULAI')}
+function xtsw(){if(XS.run){XS.acc+=Date.now()-XS.t0;XS.run=0}else{XS.t0=Date.now();XS.run=1;xtstart()}xtdraw()}
+function xtlap(){if(!XS.run&&!XS.acc)return;XS.laps.unshift(xtms());xtdraw()}
+function xtsr(){XS={run:0,t0:0,acc:0,laps:[]};xtdraw()}
+function xtpre(m){$('tx_m').value=m;$('tx_s').value=0;xttr(1);xttm()}
+function xttm(){if(XM.run){XM.left=XM.end-Date.now();XM.run=0}else{if(!XM.left){const t=((parseInt($('tx_m').value)||0)*60+(parseInt($('tx_s').value)||0))*1e3;if(t<=0)return alert('Isi menit atau detik dulu');XM.left=t}XM.end=Date.now()+XM.left;XM.run=1;xtstart()}xtdraw()}
+function xttr(k){XM={run:0,end:0,left:0};if(!k){if($('tx_m'))$('tx_m').value='';if($('tx_s'))$('tx_s').value=''}xtdraw()}
+/* ===== PEMBUAT QR CODE ===== */
+let XQV=null;
+function qrgen(){set(BK+`<h3>${BL('qrgen',28)} PEMBUAT QR CODE</h3><p style="margin:4px 0 8px;color:#6b7b88;font-size:13px">Ketik teks atau link, lalu ketuk BUAT QR CODE.</p><textarea id=qx_t rows=3 maxlength=800 placeholder="Contoh: https://…"></textarea><button onclick="xqmk()" style="width:100%">BUAT QR CODE</button><div id=qx_o></div>`)}
+function xqmk(){const t=$('qx_t').value.trim();if(!t)return alert('Isi teks atau link dulu');let q;try{q=new QRC.QRCode(-1,QRC.ECL.M);q.addData(unescape(encodeURIComponent(t)));q.make()}catch(e){return alert('Teks terlalu panjang untuk QR Code')}const n=q.getModuleCount(),z=Math.max(4,Math.floor(340/(n+8))),w=(n+8)*z,c=document.createElement('canvas');c.width=c.height=w;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,w);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*z,(r+4)*z,z,z);XQV=c;c.style.cssText='max-width:100%;border:1px solid #d5e0e8;border-radius:12px;margin:12px 0;image-rendering:pixelated;background:#fff';const o=$('qx_o');o.innerHTML='';o.appendChild(c);o.insertAdjacentHTML('beforeend','<button onclick="xqdl()" style="width:100%">⬇️ DOWNLOAD PNG</button>')}
+function xqdl(){if(!XQV)return;XQV.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qrcode.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},'image/png')}
+function tguide(){const st='margin:16px 0 8px;font-size:13px;font-weight:900;letter-spacing:.5px;color:#0a74ff',ol='margin:0 0 0 18px;padding:0;font-size:13px;line-height:1.6;color:#44566a;text-align:left';return`<p style="${st}">CARA PAKAI TOOLS BARU</p><p style="margin:8px 0 4px;font-size:13px"><b>CATATAN</b></p><ol style="${ol}"><li>Ketuk CATATAN di menu utama, tulis isinya, lalu ketuk SIMPAN CATATAN.</li><li>Di tiap catatan ada EDIT, SALIN, dan HAPUS. Kolom CARI CATATAN membantu menemukan catatan.</li><li>Catatan hanya tersimpan di HP atau browser ini.</li></ol><p style="margin:10px 0 4px;font-size:13px"><b>KALKULATOR</b></p><ol style="${ol}"><li>Ketuk angka dan tanda hitung (+ − × ÷ % dan kurung).</li><li>Ketuk = untuk hasil. C menghapus semua, ⌫ menghapus satu karakter.</li><li>Riwayat hitungan terakhir muncul di bawah.</li></ol><p style="margin:10px 0 4px;font-size:13px"><b>TIMER DAN STOPWATCH</b></p><ol style="${ol}"><li>Stopwatch: ketuk MULAI, PUTARAN untuk mencatat putaran, JEDA, lalu RESET.</li><li>Timer: isi menit dan detik atau ketuk 1, 5, 10 MENIT, lalu MULAI.</li><li>Saat waktu habis timer berbunyi dan bergetar.</li></ol><p style="margin:10px 0 4px;font-size:13px"><b>QR CODE</b></p><ol style="${ol}"><li>Ketik teks atau link, lalu ketuk BUAT QR CODE.</li><li>Ketuk DOWNLOAD PNG untuk menyimpan gambarnya.</li></ol><p style="margin:10px 0 4px;font-size:13px"><b>KONVERTER SATUAN</b></p><ol style="${ol}"><li>Pilih jenis satuan, misalnya PANJANG atau SUHU.</li><li>Isi angka, lalu pilih satuan asal dan satuan tujuan. Ketuk TUKAR untuk membalik.</li><li>Hasil langsung muncul, lengkap dengan semua satuan lain di bawahnya.</li></ol>`}
+
+let GW=0;
+function gclose(){const o=$('ov');o.style.display='none';o.innerHTML=''}
+function guide(){const T=(k,t,d)=>`<div style="background:#f4f8fb;border:1px solid #d5e0e8;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:5px">${BL(k,40)}<b style="font-size:13px;line-height:1.25">${t}</b><div style="font-size:12px;line-height:1.4;color:#44566a">${d}</div></div>`,S=(t,a)=>`<p style="margin:16px 0 8px;font-size:13px;font-weight:900;letter-spacing:.5px;color:#0a74ff">${t}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${a.map(x=>T(x[0],x[1],x[2])).join('')}</div>`;
+ov(`<div style="background:#fff;color:#1b2733;border-radius:20px;padding:0 14px 16px;margin:12px auto;max-width:540px;max-height:90vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.25)"><div style="position:sticky;top:0;background:#fff;padding:14px 0 8px;display:flex;align-items:center;gap:10px;z-index:2">${BL('baru',34)}<div style="flex:1"><b style="font-size:16px">KOTAK ALAT VATZAPS</b><div style="font-size:12px;color:#6b7b88">Semua fitur dan cara memakainya</div></div><button onclick="gclose()" style="width:auto;padding:6px 12px">TUTUP</button></div><div style="font-size:13px;line-height:1.5">VATZAPS adalah aplikasi chat: kirim pesan, foto, video, suara, dokumen, lokasi, dan kontak ke sesama pengguna, grup, dan saluran, lengkap dengan status dan asisten AI.</div>`
++S('BARU DITAMBAHKAN',[['ncatat','Catatan Pribadi','Tulis, cari, edit, dan salin catatan. Tersimpan di HP ini.'],['kalku','Kalkulator','Hitung cepat: tambah, kurang, kali, bagi, persen, dan kurung.'],['timr','Timer dan Stopwatch','Hitung mundur dengan bunyi dan getar, plus stopwatch dengan putaran.'],['qrgen','QR Code','Ubah teks atau link jadi QR Code lalu unduh sebagai gambar.'],['konv','Konverter Satuan','Ubah satuan panjang, berat, suhu, luas, volume, kecepatan, data, dan waktu.'],['bhtml','Buat HTML','Buat salinan aplikasi dengan nama, warna background, dan warna lainnya pilihanmu, lalu unduh sebagai file HTML.'],['kirim','Kirim Instan','Pesan, foto, stiker, lokasi, dan kontak langsung muncul di chat lalu terkirim di latar belakang.'],['kirim','Kirim Otomatis Diulang','Kalau koneksi putus sebentar, pengiriman dicoba lagi sendiri sebelum muncul error.'],['doc','File Tanpa Batas Ukuran','Video, dokumen, dan voice note besar dipecah otomatis. Upload file besar bisa lebih lama.'],['kon','Kontak Lebih Rapi','Tombol HAPUS hanya ada di Kontak Tersimpan. Username tetap ada di Seluruh Pengguna.']])
++S('MENU UTAMA',[['users','Pengguna','Daftar semua pengguna. Cari username, salin, chat, simpan kontak, lihat profil dan status.'],['grps','Grup','Buat grup dengan memilih anggota. Admin menambah anggota, pemilik bisa membubarkan grup.'],['chans','Saluran','Buat dan ikuti saluran, lalu bagikan ke teman. Hanya pemilik dan admin yang mengirim.'],['stat','Status','Bagikan teks atau foto yang hilang setelah 1 jam. Bingkai di foto berarti ada status baru.'],['stk','Stiker','Koleksi stikermu. Ketuk stiker di chat lalu pilih SIMPAN STIKER. Ketuk stiker untuk mengirim.'],['vai','VATZAPS AI','Tanya apa saja ke AI, termasuk foto dan suara. Di chat biasa awali pesan dengan @ai atau _ai.'],['pen','Pengaturan','Ubah foto, username, dan password. Atur kunci sandi, lalu keluar akun.'],['kunci','Kunci Sandi','Aplikasi minta sandi saat dibuka supaya chatmu tetap pribadi. Atur di Pengaturan.'],['ncatat','Catatan','Catatan pribadi dengan pencarian. Ketuk SIMPAN CATATAN, lalu EDIT, SALIN, atau HAPUS.'],['kalku','Kalkulator','Ketuk angka dan tanda hitung, lalu =. C hapus semua, ⌫ hapus satu.'],['timr','Timer','Stopwatch dan timer hitung mundur. Isi menit dan detik lalu MULAI.'],['qrgen','QR Code','Ketik teks atau link, ketuk BUAT QR CODE, lalu DOWNLOAD PNG.'],['konv','Konverter Satuan','Pilih jenis satuan, isi angka, lalu pilih satuan asal dan tujuan. Hasil langsung muncul.'],['bhtml','Buat HTML','Isi nama, pilih 2 warna (background dan lainnya), ketuk BUAT HTML, lalu DOWNLOAD HTML. Dilarang dijual dan dilarang mengubah struktur kode.']])+tguide()+hguide()
++S('ALAT DI DALAM CHAT',[['kirim','Kirim Teks','Ketik pesan lalu tekan KIRIM atau Enter. Pesan bisa membalas pesan lain.'],['foto','Foto','Pilih foto, tulis keterangan, lalu KIRIM FOTO. Foto dikecilkan otomatis supaya cepat.'],['once','Foto 1X Lihat','Foto yang hanya bisa dibuka sekali oleh penerima. Tidak bisa disimpan dari aplikasi.'],['vid','Video','Pilih video dari galeri. Penerima ketuk PUTAR VIDEO atau SIMPAN VIDEO.'],['voice','Voice Note','Ketuk, bicara, lalu KIRIM atau BATAL. Maksimal rekam 2 menit.'],['doc','Dokumen','Kirim file apa saja. Penerima ketuk nama file untuk mengunduh.'],['loc','Lokasi','Bagikan posisimu. Penerima ketuk LIHAT LOKASI untuk membuka peta.'],['kon','Kontak','Bagikan username pengguna VATZAPS. Penerima bisa langsung chat atau menyimpannya.'],['stk','Stiker','Kirim stiker dari koleksimu dengan satu ketukan.'],['msg','MENU Pesan','Ketuk MENU di pesan: reaksi, balas, salin teks, terjemahkan, simpan foto atau video, hapus.'],['cari','Cari Pesan','Cari kata di dalam chat. Hasil dihitung dan ditampilkan langsung.'],['bisu','Bisukan Notifikasi','Matikan notifikasi chat tertentu. Ketuk lagi untuk mengaktifkan.'],['blok','Blokir','Dari profil atau chat: blokir orang supaya tidak bisa saling kirim pesan. Bisa dibuka lagi.'],['vai','AI di Chat','Tulis @ai diikuti pertanyaan, atau kirim foto dengan keterangan @ai. Suara AI bisa dinyalakan atau dimatikan.']])
++`<button onclick="gclose()" style="margin-top:16px;width:100%">MENGERTI, MULAI</button><p style="margin:8px 0 0;font-size:12px;color:#6b7b88;text-align:center">Buka lagi kapan saja lewat kotak PANDUAN di menu utama.</p></div>`)}
+let PIO=null,RC={p:'',d:{},n:0},PQ={},TN=0;
+async function fch(){const p=CP;if(RC.p!=p||++RC.n%4==0){const d=await g(p)||{};if(CP==p)RC={p,d,n:RC.n||0};return d}const ks=Object.keys(RC.d).sort(),lk=ks.pop();if(!lk){RC.p='';return fch()}const n=await gq(p+'.json?orderBy='+enc('"$key"')+'&startAt='+enc('"'+lk+'"'))||{};if(CP==p)Object.assign(RC.d,n);return Object.assign({},RC.d)}
+function ppaint(){const b=$('ms');if(!b)return;b.querySelectorAll('[data-pq]').forEach(e=>e.remove());const h=Object.keys(PQ).filter(t=>PQ[t].p==CP).map(t=>mh(t,PQ[t].m).replace(/ onclick=\"act\('[^']*'\)\"/,'').replace('<div class="mr ','<div data-pq=1 class="mr ')).join('');if(h){b.insertAdjacentHTML('beforeend',h);window.scrollTo(0,document.body.scrollHeight)}}
+function pprune(d){for(const t in PQ)if(PQ[t].id&&d[PQ[t].id])delete PQ[t]}
+async function sendp(p,m,after){const t='tmp'+(++TN);PQ[t]={p,m};ppaint();try{PQ[t].id=await post(p,m);if(after)after()}catch(e){delete PQ[t];ppaint();er(e.message)}}
+function pimg(o){if(!canSend())return;const p=CP,t0=$('t')?$('t').value.trim():'';pick('image/*',d=>{PIO={d,o,p,t0};LK=1;ov(`<button onclick="pimx()">BATAL</button><img src="${d}" style="max-width:100%;margin:8px auto"><p>Tulis keterangan foto (boleh kosong). Awali dengan @ai atau _ai untuk bertanya ke VATZAPS AI tentang foto ini, misalnya: @ai ini tanaman apa?</p><input id=pic placeholder="Keterangan foto" value="${esc(t0)}" autocomplete=off onkeydown="if(event.key=='Enter')pims()"><button onclick="pims()">KIRIM FOTO</button>`)},800)}
+function pimx(){PIO=null;ovx()}
+function pims(){const x=PIO,c=$('pic')?$('pic').value.trim():'';PIO=null;if(!x)return ovx();if(c&&AIT.test(c))aiunlock();ovx();const ti=$('t');if(ti&&x.t0&&ti.value.trim()==x.t0)ti.value='';const m={from:me,img:x.d,once:x.o||null,t:Date.now()};if(c)m.text=c;LK=0;sendp(x.p,m,()=>{if(c&&AIT.test(c))aiask(c,x.p,x.d)})}
+function aiunlock(){try{if(atts()&&window.speechSynthesis){speechSynthesis.cancel();const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0)}}catch(e){}}
+function aisaym(id){try{if(speechSynthesis.speaking){speechSynthesis.cancel();return}}catch(e){}const m=CM[id];if(m&&m.text)asay(m.text)}
+function aictl(){const b=$('aict');if(b)b.textContent=atts()?'🔊 SUARA AI: OTOMATIS':'🔇 SUARA AI: MATI'}
+function aictg(){LS.setItem('vzaitts',atts()?'0':'1');if(!atts()){try{speechSynthesis.cancel()}catch(e){}}aictl()}
+function act(id){LK=1;const m=CM[id],mod=m.from==me||CO.mod;let h=`<div>${RXE.map(e=>`<button onclick="rxs('${id}','${e}')">${e}</button>`).join('')}</div><button onclick="rep('${id}')">BALAS</button>`;if(m.text)h+=`<button onclick="cp('${id}')">SALIN TEKS</button><button onclick="aitr('${id}')">TERJEMAHKAN</button>`;if(m.stk)h+=`<button onclick="ssave('${id}')">SIMPAN STIKER</button>`;if(m.vid)h+=`<button onclick="vsv('${m.vid}').then(cl)">SIMPAN VIDEO</button>`;if(m.img&&!m.once)h+=`<button onclick="sv('${id}')">SIMPAN FOTO</button>`;if(mod&&m.img)h+=`<button onclick="dp('${id}')">HAPUS FOTO</button>`;if(mod&&m.aud)h+=`<button onclick="dvo('${id}')">HAPUS VOICE</button>`;if(mod)h+=`<button onclick="dmsg('${id}')">HAPUS PESAN</button>`;$('x'+id).innerHTML=h+`<button onclick=cl()>TUTUP</button>`}
+function rep(id){RP=CM[id].text||(CM[id].stk?'[stiker]':CM[id].vid?'[video]':CM[id].aud?'[voice]':CM[id].doc?'[dokumen]':CM[id].loc?'[lokasi]':CM[id].con?'[kontak]':'[foto]');$('rp').innerHTML='Balas: '+esc(RP)+` <button onclick="RP='';$('rp').innerHTML=''">X</button>`;cl()}
+function cp(id){navigator.clipboard.writeText(CM[id].text);cl()}
+function sv(id){const a=document.createElement('a');a.href=CM[id].img;a.download='vatzaps_'+id+'.jpg';a.click();cl()}
+async function dp(id){CM[id].text?await pat(CP+'/'+id,{img:null}):await del(CP+'/'+id);cl()}
+async function dmsg(id){const v=CM[id]&&(CM[id].vid||CM[id].aud||CM[id].doc);await del(CP+'/'+id);if(v)await del('media/'+v);cl()}
+async function delall(){if(!await confirm('Hapus SEMUA pesan di chat ini?'))return;for(const k in CM)if(CM[k]&&(CM[k].vid||CM[k].aud||CM[k].doc))await del('media/'+(CM[k].vid||CM[k].aud||CM[k].doc));await del(CP);cl()}
+function once(id){LK=1;vmark(id);put(CP+'/'+id+'/v/'+me,1);ov(`<button onclick="ovx()">TUTUP</button><br><img src="${CM[id].img}" style="max-width:100%">`)}
+function ov(h){$('ov').innerHTML=h;$('ov').style.display='block'}
+function ovx(){const o=$('ov');o.querySelectorAll('audio,video').forEach(m=>{try{m.pause()}catch(e){}});o.style.display='none';o.innerHTML='';cl()}
+function pvid(o){if(!canSend())return;pick('video/*',async d=>{const rp=$('rp'),o=rp?rp.innerHTML:'';if(rp)rp.innerHTML='⏳ Mengirim video…';const p=CP,id=rid();try{await Promise.all([mput(id,d),post(p,{from:me,vid:id,t:Date.now()})])}catch(e){er(e.message)}const r2=$('rp');if(r2)r2.innerHTML=o})}
+async function vp(id){LK=1;ov('<button onclick="ovx()">TUTUP</button><p>Memuat video…</p>');const d=await mget(id);if(!d)return ov('<button onclick="ovx()">TUTUP</button><p>Video tidak ditemukan</p>');ov(`<button onclick="ovx()">TUTUP</button><button onclick="vsv('${id}')">SIMPAN VIDEO</button><video src="${d}" controls autoplay playsinline style="max-width:100%;width:100%"></video>`)}
+async function vsv(id){const d=await mget(id);if(!d)return alert('Video tidak ditemukan');const b=await(await fetch(d)).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vatzaps_video.'+((b.type.split('/')[1]||'mp4').replace('quicktime','mov'));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+async function ssave(id){const v=CM[id]&&CM[id].stk;if(!v)return;const a=await kget('st');if(a.includes(v))alert('Stiker sudah ada di koleksimu');else{a.push(v);await kset('st',a);alert('Stiker disimpan')}cl()}
+async function cpu(u){try{await navigator.clipboard.writeText(u)}catch(e){const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e2){}t.remove()}alert('Username "'+u+'" disalin')}
+async function stks(){LK=1;const a=await kget('st');ov(`<button onclick="ovx()">TUTUP</button><h4>STIKER SAYA</h4><p style="color:#6b7b88;margin:0 0 10px">Ketuk stiker untuk langsung mengirim. Stiker yang kamu terima otomatis tersimpan di sini.</p><div class=sg>`+(a.map((x,i)=>`<div class=sc2><img class=sp src="${x}" onclick="ssd(${i})"><button class=sx onclick="sdel(${i})">✕</button></div>`).join('')||'<p>Belum ada stiker. Buat di menu STIKER, atau terima dari teman.</p>')+'</div>')}
+async function ssd(i){if(!canSend())return;const v=(await kget('st'))[i];if(!v)return;ovx();sendp(CP,{from:me,stk:v,t:Date.now()})}
+async function sdel(i){const a=await kget('st');a.splice(i,1);await kset('st',a);stks()}
+/* ---------- GRUP ---------- */
+async function grps(){set(BK+`<h3>${BL('grps',28)} GRUP</h3><button onclick="go(newg)">BUAT GRUP</button><div id=l></div>`);const R=G=>{const l=$('l');if(!l)return;l.innerHTML=Object.keys(G).filter(i=>G[i].members&&G[i].members[me]).map(i=>`<button class="b li2" onclick="go(gc,'${i}')">${av(G[i].photo,G[i].name,52)}<span class=lt><b>${esc(G[i].name)}</b><small>${Object.keys(G[i].members).length} anggota</small></span><b class=bd data-p="gchats/${i}"></b></button>`).join('');bdg()};if(Object.keys(NG).length)R(NG);const G=await g('groups')||{};for(const i in G)if(G[i].owner==me&&(!G[i].members||typeof G[i].members!='object')){G[i].members={[me]:1};put('groups/'+i+'/members',G[i].members)}NG=G;R(G)}
+async function newg(){const X=await g('users')||{};delete X[me];GU=Object.keys(X);GP=null;set(BK+`<h3>BUAT GRUP</h3><button onclick=rnd()>PILIH USN ACAK</button><div id=l>${GU.map(u=>`<label><input type=checkbox value="${u}">${u}</label><br>`).join('')}</div><input id=gn placeholder="MASUKKAN NAMA GRUP"><br><button onclick="pick('image/*',d=>{GP=d;$('vp').textContent='Dipilih'},300)">MASUKKAN FOTO PROFIL GRUP</button><span id=vp></span><br><button onclick=mg()>BUAT GRUP</button>`)}
+function rnd(){const c=[...document.querySelectorAll('#l input')];c.forEach(x=>x.checked=0);c.sort(()=>Math.random()-.5).slice(0,3).forEach(x=>x.checked=1)}
+async function mg(){const n=$('gn').value.trim();if(!n)return alert('Isi nama grup');const m={},a={};m[me]=1;a[me]=1;document.querySelectorAll('#l input:checked').forEach(x=>m[x.value]=1);await put('groups/'+rid(),{name:n,photo:GP||'',owner:me,admins:a,members:m});go(grps)}
+async function gc(id){let G=NG[id];if(!G||!G.members||!G.members[me]){G=await g('groups/'+id);if(G)NG[id]=G}if(!G||!G.members||!G.members[me])return go(grps);chat('gchats/'+id,G.name,{bk:'grps',mod:!!(G.admins&&G.admins[me]),av:av(G.photo,G.name,48),top:`<button onclick="go(gm,'${id}')">KELOLA ANGGOTA GRUP</button>`+(G.owner==me?'':`<button onclick="gk('${id}','${me}')">KELUAR DARI GRUP</button>`)});g('groups/'+id).then(F=>{if(CP!='gchats/'+id)return;if(!F||!F.members||!F.members[me])return go(grps);NG[id]=F;CO.mod=!!(F.admins&&F.admins[me])}).catch(()=>{})}
+async function gm(id){if(!NG[id]||!Object.keys(NU).length)await nmeta();gmr(id);g('groups/'+id).then(F=>{if(!F)return;const ch=JSON.stringify(F)!=JSON.stringify(NG[id]);NG[id]=F;if(ch&&$('gml')&&!document.querySelector('#al input:checked'))gmr(id)}).catch(()=>{})}
+async function gadd(id){const G=NG[id];if(!G||!isAd(G))return alert('Hanya admin atau pemilik grup');const c=[...document.querySelectorAll('#al input:checked')].map(x=>x.value);if(!c.length)return alert('Centang minimal 1 pengguna dulu');const o={};c.forEach(u=>{o[u]=1;G.members[u]=1});gmr(id);pat(`groups/${id}/members`,o).catch(e=>{er(e.message);gfix(id)})}
+async function ga(id,u,v){const G=NG[id];if(!G||!isAd(G))return alert('Hanya admin atau pemilik grup');if(u==G.owner)return;G.admins=G.admins||{};v?G.admins[u]=1:delete G.admins[u];gmr(id);(v?put(`groups/${id}/admins/${u}`,1):del(`groups/${id}/admins/${u}`)).catch(e=>{er(e.message);gfix(id)})}
+async function gk(id,u){const G=NG[id];if(!G)return;if(u==me){if(G.owner==me)return alert('Pemilik tidak bisa keluar. Gunakan BUBARKAN GRUP.');if(!await confirm('Keluar dari grup ini?'))return}else{if(!isAd(G))return alert('Hanya admin atau pemilik grup');if(u==G.owner)return alert('Pemilik tidak bisa dikeluarkan');if(!await confirm('Keluarkan '+u+' dari grup?'))return}if(G.members)delete G.members[u];if(G.admins)delete G.admins[u];const q=Promise.all([del(`groups/${id}/members/${u}`),del(`groups/${id}/admins/${u}`)]);if(u==me){delete NG[id];go(grps)}else gmr(id);q.catch(e=>{er(e.message);gfix(id)})}
+async function gd(id){if(!await confirm('Bubarkan grup?'))return;const G=NG[id];if(G&&G.owner!=me)return alert('Hanya pemilik yang bisa membubarkan grup');await del('groups/'+id);delete NG[id];go(grps);const M=await g('gchats/'+id)||{};for(const k in M)if(M[k]&&(M[k].vid||M[k].aud||M[k].doc))del('media/'+(M[k].vid||M[k].aud||M[k].doc));del('gchats/'+id)}
+/* ---------- SALURAN ---------- */
+async function chans(){set(BK+`<h3>${BL('chans',28)} SALURAN</h3><button onclick="go(newc)">BUAT SALURAN</button><br><input id=q placeholder="KETIK NAMA SALURAN / USERNAME PEMILIK" oninput=cs()><div id=l></div>`);CL=await g('channels')||{};cs(2)}
+function cs(){if(!$('q')||!$('l'))return;const q=$('q').value.trim().toLowerCase(),nm=i=>(CL[i].name||'').toLowerCase();let k;if(!q)k=Object.keys(CL).filter(i=>CL[i].owner==me||(CL[i].fol&&CL[i].fol[me]));else k=Object.keys(CL).filter(i=>nm(i).includes(q)||(CL[i].owner||'').toLowerCase().includes(q)).sort((a,b)=>(nm(b)==q)-(nm(a)==q));$('l').innerHTML=(q?'':'<h4>SALURAN SAYA</h4>')+(k.map(i=>`<button class="b li2" onclick="go(chan,'${i}')">${av(CL[i].photo,CL[i].name,52)}<span class=lt><b>${esc(CL[i].name)}</b><small>${CL[i].fol?Object.keys(CL[i].fol).length:0} pengikut · oleh ${esc(CL[i].owner)}</small></span><b class=bd data-p="cchats/${i}"></b></button>${CL[i].owner!=me&&CL[i].fol&&CL[i].fol[me]?`<button onclick="cfu('${i}')">BATAL IKUTI SALURAN</button>`:''}`).join('')||`<p style="color:#6b7b88">${q?'Saluran tidak ditemukan':'Belum ada saluran. Ketik nama untuk mencari.'}</p>`);bdg()}
+function newc(){SD=null;set(BK+`<h3>BUAT SALURAN</h3><input id=cn placeholder="MASUKKAN NAMA SALURAN"><br><textarea id=cd placeholder="MASUKKAN DESKRIPSI SALURAN"></textarea><br><button onclick="pick('image/*',d=>{SD=d;$('vp').textContent='Dipilih'},300)">MASUKKAN FOTO PROFIL SALURAN</button><span id=vp></span><br><button onclick=mc()>PUBLIKASIKAN SALURAN</button>`)}
+async function mc(){const n=$('cn').value.trim();if(!n)return alert('Isi nama');await put('channels/'+rid(),{name:n,desc:$('cd').value,photo:SD||'',owner:me});go(chans)}
+async function chan(id){let C=NC[id];if(!C){C=await g('channels/'+id);if(C)NC[id]=C}if(!C)return go(chans);CH=id;CN=C.name;const ad=isAd(C),own=C.owner==me,f=C.fol&&C.fol[me];chat('cchats/'+id,C.name,{bk:'chans',mod:ad,ro:!ad,av:av(C.photo,C.name,48),pa:{photo:C.photo,name:C.name},top:`<p>${esc(C.desc)}</p>`+(ad?`<button onclick="go(cm,'${id}')">KELOLA ANGGOTA SALURAN</button>`:'')+(own?`<button onclick=cdel()>BUBARKAN SALURAN</button>`:`<button onclick=cf(${f?0:1})>${f?'BATAL IKUTI SALURAN':'IKUTI SALURAN'}</button>`)+`<br><input id=cu2 placeholder="USN tujuan"><button onclick=csh()>BAGIKAN SALURAN KE USN</button>`});g('channels/'+id).then(F=>{if(CP!='cchats/'+id)return;if(!F)return go(chans);const ch=isAd(F)!=ad;NC[id]=F;if(ch)go(chan,id)}).catch(()=>{})}
+async function cdel(){if(!await confirm('Bubarkan saluran ini? Saluran dan semua isinya terhapus permanen dan tidak bisa dikembalikan.'))return;const C=await g('channels/'+CH);if(!C||C.owner!=me)return alert('Hanya pemilik yang bisa membubarkan saluran');const M=await g('cchats/'+CH)||{};for(const k in M)if(M[k]&&(M[k].vid||M[k].aud||M[k].doc))await del('media/'+(M[k].vid||M[k].aud||M[k].doc));await del('cchats/'+CH);await del('channels/'+CH);alert('Saluran dibubarkan');go(chans)}
+async function cfu(id){if(!await confirm('Batal mengikuti saluran ini?'))return;try{await del(`channels/${id}/fol/${me}`);await del(`channels/${id}/admins/${me}`)}catch(e){return er(e.message)}for(const M of [CL,NC])if(M[id]){if(M[id].fol)delete M[id].fol[me];if(M[id].admins)delete M[id].admins[me]}cs()}
+async function cf(v){if(!v&&!await confirm('Batal mengikuti saluran ini?'))return;v?await put(`channels/${CH}/fol/${me}`,1):await del(`channels/${CH}/fol/${me}`);go(chan,CH)}
+async function cadd(id){const C=NC[id];if(!C||!isAd(C))return alert('Hanya admin atau pemilik saluran');const c=[...document.querySelectorAll('#al input:checked')].map(x=>x.value);if(!c.length)return alert('Centang minimal 1 pengguna dulu');const o={};C.fol=C.fol||{};c.forEach(u=>{o[u]=1;C.fol[u]=1});cmr(id);pat(`channels/${id}/fol`,o).catch(e=>{er(e.message);cfix(id)})}
+async function csh(){const u=$('cu2').value.trim().toLowerCase();if(!u||!await g('users/'+u))return alert('USN tidak ada');{const[a,b]=await Promise.all([g(`blocks/${me}/${u}`),g(`blocks/${u}/${me}`)]);if(a||b)return alert('Tidak bisa mengirim: salah satu dari kalian memblokir.')}await post('chats/'+key(me,u),{from:me,ch:CH,chn:CN,t:Date.now()});alert('Terkirim')}
+/* ---------- KELOLA GRUP & SALURAN ---------- */
+const isAd=C=>C.owner==me||!!(C.admins&&C.admins[me]);
+const gfix=async id=>{NG[id]=await g('groups/'+id)||NG[id];gmr(id)};
+const cfix=async id=>{NC[id]=await g('channels/'+id)||NC[id];cmr(id)};
+const cbox=u=>`<label style="display:flex;align-items:center;gap:10px;margin:6px 0"><input type=checkbox value="${u}">${av((NU[u]||{}).photo,u,32)}<b>${esc(u)}</b></label>`;
+function gmr(id){const G=NG[id];if(!G||!G.members||!G.members[me])return go(grps);const ad=isAd(G),cand=ad?Object.keys(NU).filter(u=>!G.members[u]):[];const rows=Object.keys(G.members).map(u=>{const a=G.admins&&G.admins[u],o=u==G.owner;return `<div class=m style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%">${av((NU[u]||{}).photo,u,40)}<b>${esc(u)}</b>${o?' (PEMILIK)':a?' (ADMIN)':''}${u!=me?`<button class=sb onclick="go(dm1,'${u}')">CHAT</button><button class=sb data-kt="${u}" onclick="ktt('${u}')">SIMPAN KONTAK</button>`:''}`+(ad&&!o&&u!=me?(a?`<button onclick="ga('${id}','${u}',0)">BUKAN ADMIN</button>`:`<button onclick="ga('${id}','${u}',1)">JADIKAN ADMIN</button>`)+`<button onclick="gk('${id}','${u}')">KELUARKAN DARI GRUP</button>`:'')+'</div>'}).join('');set(`<div class=bk><button onclick="go(gc,'${id}')">KEMBALI</button></div><h3>${esc(G.name)}</h3>`+(ad?`<h4>TAMBAH ANGGOTA</h4><div id=al style="text-align:left">${cand.map(cbox).join('')||'<p>Semua pengguna sudah jadi anggota</p>'}</div><button onclick="gadd('${id}')">TAMBAHKAN YANG DICENTANG</button><hr>`:'')+`<h4>ANGGOTA</h4><div id=gml>${rows}</div>`+(G.owner==me?`<button onclick="gd('${id}')">BUBARKAN GRUP</button>`:`<button onclick="gk('${id}','${me}')">KELUAR DARI GRUP</button>`))}
+async function cm(id){if(!NC[id]||!Object.keys(NU).length)await nmeta();cmr(id);g('channels/'+id).then(F=>{if(!F)return;const ch=JSON.stringify(F)!=JSON.stringify(NC[id]);NC[id]=F;if(ch&&$('cml')&&!document.querySelector('#al input:checked'))cmr(id)}).catch(()=>{})}
+function cmr(id){const C=NC[id];if(!C)return go(chans);if(!isAd(C))return go(chan,id);const fol=C.fol||{},cand=Object.keys(NU).filter(u=>u!=C.owner&&!fol[u]);const row=(u,o)=>{const a=C.admins&&C.admins[u];return `<div class=m style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%">${av((NU[u]||{}).photo,u,40)}<b>${esc(u)}</b>${o?' (PEMILIK)':a?' (ADMIN)':''}${u!=me?`<button class=sb onclick="go(dm1,'${u}')">CHAT</button><button class=sb data-kt="${u}" onclick="ktt('${u}')">SIMPAN KONTAK</button>`:''}`+(!o?(a?`<button onclick="cad('${id}','${u}',0)">BUKAN ADMIN</button>`:`<button onclick="cad('${id}','${u}',1)">JADIKAN ADMIN</button>`):'')+'</div>'};set(`<div class=bk><button onclick="go(chan,'${id}')">KEMBALI</button></div><h3>${esc(C.name)}</h3><h4>TAMBAH ANGGOTA</h4><div id=al style="text-align:left">${cand.map(cbox).join('')||'<p>Semua pengguna sudah jadi anggota</p>'}</div><button onclick="cadd('${id}')">TAMBAHKAN YANG DICENTANG</button><hr><h4>ANGGOTA SALURAN</h4><div id=cml>${row(C.owner,1)}${Object.keys(fol).filter(u=>u!=C.owner).map(u=>row(u,0)).join('')}</div>`)}
+async function cad(id,u,v){const C=NC[id];if(!C||!isAd(C))return alert('Hanya admin atau pemilik saluran');if(u==C.owner)return;C.admins=C.admins||{};v?C.admins[u]=1:delete C.admins[u];cmr(id);(v?put(`channels/${id}/admins/${u}`,1):del(`channels/${id}/admins/${u}`)).catch(e=>{er(e.message);cfix(id)})}
+/* ---------- BLOKIR, HAPUS CHAT, KUNCI ---------- */
+function canSend(){if(CU&&BLK.mine){alert('Kamu memblokir '+CU+'. Buka blokir dulu untuk kirim pesan.');return 0}if(CU&&BLK.theirs){alert('Kamu diblokir oleh '+CU+', tidak bisa mengirim pesan.');return 0}return 1}
+function bupd(){const e=$('bt');if(!e)return;e.innerHTML=(CU?(BLK.mine?'<p>Kamu memblokir '+esc(CU)+'. Buka blokir untuk kirim pesan.</p>':BLK.theirs?'<p>'+esc(CU)+' memblokirmu. Kamu tidak bisa mengirim pesan.</p>':'')+`<button data-kt="${CU}" onclick="ktt('${CU}')">SIMPAN KONTAK</button><button onclick=blkt()>${BLK.mine?'BUKA BLOKIR':'BLOKIR'}</button>`:'')+`<button onclick=delc()>HAPUS CHAT</button>`;ktbtn();const r=$('ir');if(r&&!CO.ro)r.style.display=(BLK.mine||BLK.theirs)?'none':''}
+async function blk(){const u=CU;if(!u)return;try{const[a,b]=await Promise.all([g(`blocks/${me}/${u}`),g(`blocks/${u}/${me}`)]);if(CU!=u)return;const ch=!!a!=BLK.mine||!!b!=BLK.theirs;BLK={mine:!!a,theirs:!!b};if(a)BM[u]=1;else delete BM[u];if(ch)bupd()}catch(e){}}
+async function blkt(){if(!CU)return;const u=CU;if(BLK.mine){BLK.mine=0;delete BM[u];bupd();del(`blocks/${me}/${u}`).catch(e=>{er(e.message);blk()})}else{if(!await confirm('Blokir '+u+'? Kalian tidak bisa saling kirim pesan sampai kamu buka blokir.'))return;BLK.mine=1;BM[u]=1;bupd();put(`blocks/${me}/${u}`,1).catch(e=>{er(e.message);blk()})}}
+async function pbk(u,v){if(v&&!await confirm('Blokir '+u+'? Kalian tidak bisa saling kirim pesan sampai kamu buka blokir.'))return;v?BM[u]=1:delete BM[u];go(prof,u);(v?put(`blocks/${me}/${u}`,1):del(`blocks/${me}/${u}`)).catch(e=>er(e.message))}
+function ldc(){const p=CP;g('clr/'+me+'/'+p.replace('/','_')).then(v=>{if(CP==p){CT=+v||0;CS='';ref()}}).catch(()=>{if(CP==p)CT=0})}
+async function delc(){if(!await confirm('Hapus riwayat chat ini? Pesan hilang dari tampilanmu saja, orang lain tetap menyimpannya.'))return;const t=Date.now();CT=t;CS='';put('clr/'+me+'/'+CP.replace('/','_'),t).catch(e=>er(e.message));ref()}
+function lkui(){const on=LS.getItem('vzpin');return '<h4>KUNCI APLIKASI</h4>'+(on?'<input id=pn0 type=password inputmode=numeric placeholder="SANDI LAMA">':'')+'<input id=pn type=password inputmode=numeric placeholder="SANDI BARU (4-8 ANGKA)"><button onclick=spin()>SIMPAN SANDI</button>'+(on?'<button onclick=rpin()>HAPUS SANDI</button>':'')}
+function spin(){const old=LS.getItem('vzpin'),n=$('pn').value;if(!/^\d{4,8}$/.test(n))return alert('Sandi harus 4 sampai 8 angka');if(old&&hp(($('pn0')||{}).value||'')!=old)return alert('Sandi lama salah');LS.setItem('vzpin',hp(n));alert('Sandi tersimpan');pen()}
+function rpin(){const old=LS.getItem('vzpin');if(hp(($('pn0')||{}).value||'')!=old)return alert('Isi sandi lama dulu');LS.removeItem('vzpin');alert('Sandi dihapus');pen()}
+function showLock(){const e=$('lk');LKON=1;e.style.display='block';e.innerHTML=`<div class=au><div class=ac>${VZH()}<input id=lp type=password inputmode=numeric placeholder="Sandi" autocomplete=off onkeydown="if(event.key=='Enter')unl()"><button class=pb onclick=unl()>BUKA</button><button class=lk onclick=lout()>LUPA SANDI (KELUAR AKUN)</button></div></div>`;setTimeout(()=>{const i=$('lp');i&&i.focus()},50)}
+function unl(){if(hp($('lp').value)==LS.getItem('vzpin')){$('lk').style.display='none';$('lk').innerHTML='';LKON=0}else{$('lp').value='';alert('Sandi salah')}}
+async function lout(){if(!await confirm('Keluar dari akun? Kamu harus login lagi dengan username dan password.'))return;$('lk').style.display='none';$('lk').innerHTML='';LKON=0;out()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){HID=Date.now();return}if(me&&LS.getItem('vzpin')&&HID&&!LKON&&Date.now()-HID>30000&&Date.now()-PKT>120000)showLock()});
+/* ---------- STATUS ---------- */
+function stat(){set(BK+`<h3>${BL('stat',28)} PILIH APA YANG INGIN ADA UPDATE STATUS</h3><button onclick="go(ns,'text')">TEXT</button><button onclick="go(ns,'foto')">FOTO</button><button onclick="go(ns,'video')">VIDEO</button><button onclick="go(vs,me)">STATUS SAYA</button>`)}
+function ns(k){SD=null;set(`<div class=bk><button onclick="go(stat)">KEMBALI</button></div><br>`+(k=='text'?`<textarea id=st placeholder="KETIK TEXT"></textarea>`:`<button onclick="pick('${k=='foto'?'image/*':'video/*'}',d=>{SD=d;$('vp').textContent='Dipilih'},800)">PILIH ${k=='foto'?'FOTO':'VIDEO'} DARI GALERI</button><span id=vp></span>`)+`<br><button onclick="mst('${k}')">BUAT STATUS</button>`)}
+async function mst(k){const d=k=='text'?$('st').value.trim():SD;if(!d)return;await post('status',{u:me,k,d,t:Date.now()});alert('Status dibuat (hilang setelah 1 jam)');go(stat)}
+async function vs(u){set(`<div class=bk><button onclick="go(menu)">KEMBALI</button></div>`+`<h3>STATUS ${u}</h3><div id=l></div>`);const S=await g('status')||{},h=[];for(const i in S){const s=S[i];if(Date.now()-s.t>36e5){del('status/'+i);continue}if(s.u!=u)continue;h.push(`<div class=m id=s${i}>${s.k=='text'?esc(s.d):s.k=='foto'?`<img src="${s.d}">`:`<video src="${s.d}" controls playsinline></video>`}${u==me?`<br><button onclick="ds('${i}')">HAPUS STATUS</button>`:''}</div>`)}$('l').innerHTML=h.join('')||'Tidak ada status'}
+async function ds(i){const e=$('s'+i);if(e)e.remove();const l=$('l');if(l&&!l.children.length)l.textContent='Tidak ada status';del('status/'+i).catch(x=>er(x.message))}
+/* ---------- STIKER ---------- */
+function stk(){SI=null;set(BK+`<h3>${BL('stk',28)} BUAT STIKER</h3><button onclick="pick('image/*',d=>{SI=d;$('sp').textContent='Foto dipilih';mk()},1000)">PILIH FOTO DARI GALERI</button><span id=sp></span><br><input id=t1 placeholder="TULISAN ATAS" oninput=mk()><br><input id=t2 placeholder="TULISAN BAWAH" oninput=mk()><br><button onclick=mk()>BUAT STIKER</button><div id=sc></div>`)}
+function mk(){if(!SI)return alert('Pilih foto dulu');const im=new Image();im.onload=()=>{const W=Math.min(512,im.width),H=Math.round(im.height*W/im.width),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),rd=0;x.beginPath();x.moveTo(rd,0);x.arcTo(W,0,W,H,rd);x.arcTo(W,H,0,H,rd);x.arcTo(0,H,0,0,rd);x.arcTo(0,0,W,0,rd);x.closePath();x.save();x.clip();x.drawImage(im,0,0,W,H);x.restore();const fs=Math.round(W/9);x.font=`900 ${fs}px Impact,"Arial Black",sans-serif`;x.textAlign='center';x.lineJoin='round';x.lineWidth=fs/6;x.strokeStyle='#000';x.fillStyle='#fff';
+const wr=t=>{const L=[];let l='';for(const v of t.toUpperCase().split(/\s+/).filter(Boolean)){const n=l?l+' '+v:v;if(x.measureText(n).width>W*.94&&l){L.push(l);l=v}else l=n}if(l)L.push(l);return L};
+const T=wr($('t1').value),B=wr($('t2').value),dr=(l,y)=>{x.strokeText(l,W/2,y,W*.96);x.fillText(l,W/2,y,W*.96)};
+x.textBaseline='top';T.forEach((l,i)=>dr(l,fs*.2+i*fs*1.05));x.textBaseline='bottom';B.forEach((l,i)=>dr(l,H-fs*.2-(B.length-1-i)*fs*1.05));
+$('sc').innerHTML='';$('sc').appendChild(c);const b=document.createElement('button');b.textContent='SIMPAN STIKER';b.onclick=async()=>{const a=await kget('st');a.push(c.toDataURL('image/webp',.85));await kset('st',a);alert('Stiker disimpan')};$('sc').appendChild(b)};im.src=SI}
+/* ---------- PENGATURAN ---------- */
+function pen(){SD=null;set(BK+`<h3>${BL('pen',28)} PENGATURAN AKUN</h3><button onclick="pick('image/*',d=>{SD=d;$('vp').textContent='Dipilih'},300)">GANTI PROFIL ANDA</button><span id=vp></span><br><input id=nu placeholder="GANTI USN ANDA"><br><input id=np placeholder="GANTI PW ANDA"><br><button onclick=sv2()>SAVE</button><hr>${lkui()}<hr><button onclick=out()>KELUAR</button>`)}
+async function sv2(){const o={},n=$('nu').value.trim().toLowerCase();if(SD)o.photo=SD;if($('np').value)o.pw=$('np').value;if(n&&n!=me){if(!/^[a-z0-9_]{3,20}$/.test(n))return alert('USN tidak valid');if(await g('users/'+n))return alert('USN sudah dipakai');const d=await g('users/'+me);await put('users/'+n,{...d,...o});await del('users/'+me);me=n}else await pat('users/'+me,o);const d=await g('users/'+me);LS.setItem('vz',JSON.stringify({u:me,p:d.pw}));alert('Tersimpan');menu()}
+function out(){LS.removeItem('vz');LS.removeItem('vzpin');me=null;welcome()}
+/* ---------- VOICE NOTE ---------- */
+const vfd=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+async function vrec(){if(!canSend()||VR)return;if(!navigator.mediaDevices||!window.MediaRecorder)return alert('Browser ini belum mendukung rekam suara');let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return alert('Izin mikrofon ditolak. Aktifkan izin mikrofon untuk merekam voice note.')}
+const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))||'',p=CP,t0=Date.now(),ch=[];let rc;try{rc=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000})}catch(e){st.getTracks().forEach(x=>x.stop());return alert('Gagal memulai rekaman')}
+VR={rc,send:0};LK=1;
+const tm=setInterval(()=>{const s=(Date.now()-t0)/1000,e=$('vt');if(e)e.textContent='🔴 Merekam… '+vfd(s);if(s>=120)vsend()},500);
+rc.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+rc.onstop=async()=>{clearInterval(tm);st.getTracks().forEach(x=>x.stop());const send=VR&&VR.send;VR=null;if(!send)return;const dur=Math.round((Date.now()-t0)/1000);if(dur<1)return alert('Voice note terlalu pendek');const blob=new Blob(ch,{type:rc.mimeType||mt||'audio/webm'});const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)});const rp=$('rp'),o=rp?rp.innerHTML:'';if(rp)rp.innerHTML='⏳ Mengirim voice note…';try{const id=rid();await Promise.all([mput(id,d),post(p,{from:me,aud:id,dur,t:Date.now()})])}catch(e){er(e.message)}const r2=$('rp');if(r2)r2.innerHTML=o;LK=0};
+rc.start();ov(`<p id=vt>🔴 Merekam… 0:00</p><button onclick="vsend()">KIRIM</button><button onclick="vcancel()">BATAL</button>`)}
+function vsend(){if(!VR)return;VR.send=1;try{VR.rc.stop()}catch(e){}ovx()}
+function vcancel(){if(!VR)return;VR.send=0;try{VR.rc.stop()}catch(e){}ovx()}
+async function vap(id){LK=1;const m=CM[id];if(!m||!m.aud)return cl();ov('<button onclick="ovx()">TUTUP</button><p>Memuat voice…</p>');const d=await mget(m.aud);if(!d)return ov('<button onclick="ovx()">TUTUP</button><p>Voice tidak ditemukan</p>');const mod=m.from==me||(CO&&CO.mod);ov(`<button onclick="ovx()">TUTUP</button>${mod?`<button onclick="dvo('${id}')">HAPUS VOICE</button>`:''}<p>🎤 ${esc(m.from)}${m.dur?' · '+vfd(m.dur):''}</p><audio src="${d}" controls autoplay style="width:100%"></audio>`)}
+async function dvo(id){if(!await confirm('Hapus voice note ini?')){cl();return}await dmsg(id);ovx()}
+
+/* ---------- VATZAPS AI ---------- */
+const AIS='Kamu adalah VATZAPS AI, asisten di aplikasi chat VATZAPS. Jawab dalam bahasa Indonesia yang ramah, jelas, dan ringkas. FORMAT WAJIB: setiap kalimat atau paragraf ditulis dalam bahasa Indonesia, lalu di baris berikutnya tulis terjemahan bahasa Inggrisnya di dalam tanda kurung, misalnya:\nSelamat pagi!\n(Good morning!)\nUlangi pola ini untuk setiap paragraf atau butir daftar. Jangan menulis terjemahan di luar tanda kurung. Jika pengguna mengirim foto, identifikasi isinya (objek, tumbuhan, hewan, makanan, tempat, tulisan, produk, dan sebagainya), lalu jawab pertanyaannya tentang foto itu. Kalau ada orang di foto, cukup deskripsikan (pakaian, aktivitas, suasana) dan jangan menyebut nama atau identitas orang dari wajahnya. Jika tidak yakin, katakan tidak yakin. Kamu tidak bisa membuat, menggambar, atau mengedit foto atau gambar; jika diminta, jelaskan dengan sopan bahwa kamu hanya bisa membaca, mengidentifikasi, dan menjawab pertanyaan tentang foto, lalu tawarkan bantuan berupa deskripsi teks.';
+let AH=[],AIU='',AIB=0;
+function aload(){if(AIU==me)return;AIU=me;try{AH=JSON.parse(LS.getItem('vzai_'+me)||'[]')||[]}catch(e){AH=[]}}
+function asave(){if(AH.length>60)AH=AH.slice(-60);const im=AH.filter(x=>x.img);while(im.length>6){const o=im.shift();delete o.img;o.hadimg=1}for(let i=0;i<8;i++){try{LS.setItem('vzai_'+me,JSON.stringify(AH));return}catch(e){const x=AH.find(y=>y.img);if(x){delete x.img;x.hadimg=1}else if(AH.length>2)AH.shift()}}}
+const atts=()=>LS.getItem('vzaitts')!='0';
+const afmt=t=>esc(t).replace(/(^|\n)\((.*)\)(?=\n|$)/g,'$1<span style="color:#6b7b88">($2)</span>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+function aiview(){const e=$('am');if(!e)return;e.innerHTML=AH.length?AH.map((x,i)=>x.r=='u'?`<div class="mr mine">${av((NU[me]||{}).photo,me,36)}<div class="m me">${x.img?`<img src="${x.img}">`:(x.hadimg?'[foto]<br>':'')}${x.v?'🎤 ':''}${afmt(x.t)}${x.v?`<br><button onclick="aidv('${x.p}')">HAPUS VOICE</button>`:''}</div></div>`:`<div class=mr>${AILOGO(36)}<div class=m><b>VATZAPS AI</b><br>${afmt(x.t)}<br><button onclick="aisay(${i})">🔊 BACA</button></div></div>`).join(''):'<p>Halo! Aku VATZAPS AI. Kirim foto untuk kuidentifikasi, tanyakan sesuatu, atau pakai 🎤 VOICE CHAT.</p>';window.scrollTo(0,document.body.scrollHeight);const b=$('aitg');if(b)b.textContent=atts()?'🔊 SUARA AI: OTOMATIS':'🔇 SUARA AI: MATI'}
+function vai(){aload();set(BK+`<h3>${AILOGO(30)} VATZAPS AI</h3><div id=am></div><div id=ar style="min-height:20px"></div><div class=row><input id=ait placeholder="Tanya VATZAPS AI" autocomplete=off onkeydown="if(event.key=='Enter')aisend()"><button class=snd onclick="aisend()">KIRIM</button></div><div class=row><button onclick="aipho()">📷 FOTO</button><button id=aimb onclick="aimic()">🎤 VOICE CHAT</button></div><div class=row><button id=aitg onclick="aitts()"></button></div><button onclick="aiclear()">HAPUS SEMUA RIWAYAT AI</button>`);aiview()}
+async function aicall(msgs){const r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+OR_KEY,'Content-Type':'application/json','HTTP-Referer':location.origin&&location.origin!='null'?location.origin:'https://vatzaps.app','X-Title':'VATZAPS'},body:JSON.stringify({model:AI_MODEL,messages:msgs,max_tokens:1500})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('Kode error '+r.status));const c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;return(Array.isArray(c)?c.map(x=>x.text||'').join(''):c)||'(tidak ada jawaban)'}
+async function aisend(txt,img,voice){if(AIB)return;aload();const inp=$('ait');if(txt==null)txt=inp?inp.value.trim():'';if(!txt&&!img)return;if(!txt)txt='Identifikasi foto ini: apa yang terlihat? Jelaskan secara singkat.';if(inp)inp.value='';const p='p'+Date.now();AH.push({p,r:'u',t:txt,img:img||null,v:voice?1:0});asave();aiview();AIB=1;try{if(atts()&&window.speechSynthesis){speechSynthesis.cancel();const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0)}}catch(e){}const st=$('ar');if(st)st.textContent='⏳ VATZAPS AI sedang menjawab…';
+try{const last=AH.slice(-13);while(last.length&&last[0].r=='a')last.shift();const ii=[];last.forEach((x,i)=>{if(x.img)ii.push(i)});const keep=new Set(ii.slice(-2)),msgs=[{role:'system',content:AIS}];
+last.forEach((x,i)=>{if(x.r=='u')msgs.push({role:'user',content:x.img&&keep.has(i)?[{type:'text',text:x.t},{type:'image_url',image_url:{url:x.img}}]:(x.img?x.t+' [pengguna mengirim foto]':x.t)});else msgs.push({role:'assistant',content:x.t})});
+const a=await aicall(msgs);AH.push({p,r:'a',t:a});asave();aiview();if(atts()&&$('am'))asay(a)}
+catch(e){AH=AH.filter(x=>x.p!=p);asave();aiview();const i2=$('ait');if(i2&&!img&&!voice)i2.value=txt;alert('VATZAPS AI gagal menjawab: '+(e.message||e))}
+finally{AIB=0;const s=$('ar');if(s)s.textContent=''}}
+let AIP=null;
+function aipho(){if(AIB)return;pick('image/*',d=>{AIP=d;const q=$('ait'),v=q?q.value.trim():'';ov(`<button onclick="aipx()">BATAL</button><img src="${d}" style="max-width:100%;margin:8px auto"><p>Tulis perintah atau pertanyaan untuk AI tentang foto ini. Kosongkan untuk identifikasi otomatis.</p><input id=aic placeholder="Contoh: Ini tanaman apa? / Bacakan tulisan di foto" value="${esc(v)}" autocomplete=off onkeydown="if(event.key=='Enter')aips()"><button onclick="aips()">KIRIM FOTO</button><p><small>AI hanya bisa membaca dan menjawab foto, tidak bisa membuat atau mengedit foto.</small></p>`)},768)}
+function aipx(){AIP=null;$('ov').style.display='none'}
+function aips(){const d=AIP,c=$('aic')?$('aic').value.trim():'';AIP=null;$('ov').style.display='none';const q=$('ait');if(q)q.value='';if(d)aisend(c,d)}
+function asay(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).split('\n').filter(l=>!/^\s*\(.*\)\s*$/.test(l)).join('\n').replace(/[*#`_>]/g,'').replace(/\s+/g,' '));u.lang='id-ID';speechSynthesis.speak(u)}catch(e){}}
+function aisay(i){try{if(speechSynthesis.speaking){speechSynthesis.cancel();return}}catch(e){}if(AH[i])asay(AH[i].t)}
+function aitts(){LS.setItem('vzaitts',atts()?'0':'1');if(!atts()){try{speechSynthesis.cancel()}catch(e){}}aiview()}
+function aimic(){if(AIB)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert('Browser ini belum mendukung voice chat AI. Gunakan Chrome atau Safari versi terbaru.');if(AIR){try{AIR.stop()}catch(e){}return}try{speechSynthesis.cancel();const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0)}catch(e){}
+const r=new SR();AIR=r;r.lang='id-ID';r.interimResults=true;r.continuous=false;let txt='',sent=0,tm=0;const s=$('ar'),b=$('aimb');if(b)b.textContent='⏹ SELESAI BICARA';if(s)s.textContent='🎤 Mendengarkan… silakan bicara';
+const finish=()=>{if(sent)return;sent=1;clearTimeout(tm);try{r.stop()}catch(e){}if(AIR===r)AIR=null;const b2=$('aimb');if(b2)b2.textContent='🎤 VOICE CHAT';const q=$('ar');if(q)q.textContent='';const t=txt.trim();if(t&&$('am'))aisend(t,null,1)};
+r.onresult=e=>{txt=Array.from(e.results).map(x=>x[0].transcript).join('');const q=$('ar');if(q)q.textContent='🎤 '+txt;clearTimeout(tm);const l=e.results[e.results.length-1];if(l&&l.isFinal)finish();else tm=setTimeout(finish,1500)};
+r.onerror=e=>{if(e.error=='not-allowed'||e.error=='service-not-allowed'){sent=1;if(AIR===r)AIR=null;const b2=$('aimb');if(b2)b2.textContent='🎤 VOICE CHAT';const q=$('ar');if(q)q.textContent='';alert('Izin mikrofon ditolak. Aktifkan izin mikrofon untuk voice chat.')}};
+r.onend=finish;
+try{r.start()}catch(e){AIR=null;if(b)b.textContent='🎤 VOICE CHAT';if(s)s.textContent=''}}
+async function aidv(p){if(!await confirm('Hapus voice chat ini beserta jawaban AI-nya?'))return;AH=AH.filter(x=>x.p!=p);asave();aiview()}
+async function aiclear(){if(!await confirm('Hapus SEMUA riwayat chat VATZAPS AI? Tidak bisa dikembalikan.'))return;aload();AH=[];try{LS.removeItem('vzai_'+me)}catch(e){}try{speechSynthesis.cancel()}catch(e){}aiview()}
+
+/* ---------- REAKSI, CARI PESAN, KETIK, CENTANG, LAMPIRAN, AI TAMBAHAN ---------- */
+const fsz=b=>b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+const mq=m=>!CQ||[m.text,m.fn,m.con,m.from,m.chn].some(x=>x&&String(x).toLowerCase().includes(CQ));
+function csb(){const e=$('sb');if(!e)return;if(e.style.display=='none'){e.style.display='block';const q=$('sq');if(q)q.focus()}else csx()}
+function csq(){CQ=(($('sq')||{}).value||'').trim().toLowerCase();CS='';ref()}
+function csx(){CQ='';const q=$('sq');if(q)q.value='';const e=$('sb');if(e)e.style.display='none';CS='';ref()}
+async function rxs(id,e){const m=CM[id];if(!m||!RXE.includes(e)){cl();return}try{if(m.rx&&m.rx[me]==e)await del(CP+'/'+id+'/rx/'+me);else await put(CP+'/'+id+'/rx/'+me,e)}catch(x){er(x.message)}cl()}
+function typ(){const n=Date.now();if(n-TYT<2500)return;TYT=n;put('chatmeta/'+CP.replace('/','_')+'/typ/'+me,n).catch(()=>{})}
+function tyupd(){const e=$('ty');if(!e)return;const t=MET.typ||{},n=Date.now(),us=[];for(const u in t){if(u==me)continue;const v=+t[u]||0;if(!TYR[u])TYR[u]={v,at:0};else if(TYR[u].v!=v)TYR[u]={v,at:n};if(v&&n-TYR[u].at<4500)us.push(u)}e.textContent=AIW?'🤖 VATZAPS AI sedang menjawab…':us.length?(CU?'✏️ sedang mengetik…':'✏️ '+us.slice(0,3).join(', ')+' sedang mengetik…'):''}
+function seenw(d){if(document.hidden)return;let mx=0;for(const i in d)if(d[i]&&d[i].t>mx)mx=d[i].t;if(mx>(SW[CP]||0)){SW[CP]=mx;put('chatmeta/'+CP.replace('/','_')+'/seen/'+me,mx).catch(()=>{})}}
+function pdoc(){if(!canSend())return;const p=CP,i=document.createElement('input');i.type='file';PKT=Date.now();i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{const rp=$('rp'),o=rp?rp.innerHTML:'';if(rp)rp.innerHTML='⏳ Mengirim dokumen…';try{const id=rid();await Promise.all([mput(id,r.result),post(p,{from:me,doc:id,fn:f.name.slice(0,80),sz:f.size,t:Date.now()})])}catch(e){er(e.message)}const r2=$('rp');if(r2)r2.innerHTML=o};r.readAsDataURL(f)};i.click()}
+async function dlf(id){const m=CM[id];if(!m||!m.doc)return;const d=await mget(m.doc);if(!d)return alert('Dokumen tidak ditemukan');const b=await(await fetch(d)).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=m.fn||'dokumen';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+function ploc(){if(!canSend())return;if(!navigator.geolocation)return alert('Browser ini belum mendukung lokasi');const p=CP,rp=$('rp'),o=rp?rp.innerHTML:'';if(rp)rp.innerHTML='⏳ Mengambil lokasi…';navigator.geolocation.getCurrentPosition(async pos=>{sendp(p,{from:me,loc:{la:+pos.coords.latitude.toFixed(6),lo:+pos.coords.longitude.toFixed(6)},t:Date.now()});const r2=$('rp');if(r2)r2.innerHTML=o},()=>{const r2=$('rp');if(r2)r2.innerHTML=o;alert('Tidak bisa mengambil lokasi. Aktifkan izin lokasi lalu coba lagi.')},{enableHighAccuracy:false,timeout:8000,maximumAge:120000})}
+function oml(la,lo){window.open('https://www.google.com/maps?q='+la+','+lo,'_blank')}
+function pcon(){if(!canSend())return;PCP=CP;LK=1;ov(`<button onclick="ovx()">TUTUP</button><h4>KIRIM KONTAK</h4><p>Masukkan username pengguna VATZAPS yang ingin dibagikan.</p><input id=cn2 placeholder="Username kontak" autocomplete=off onkeydown="if(event.key=='Enter')pcs()"><button onclick="pcs()">KIRIM KONTAK</button>`)}
+async function pcs(){const u=(($('cn2')||{}).value||'').trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(u))return alert('Username tidak valid');if(!await g('users/'+u))return alert('USN tidak ada');ovx();sendp(PCP,{from:me,con:u,t:Date.now()})}
+function aitr(id){const m=CM[id];if(!m||!m.text)return;LK=1;ov(`<button onclick="ovx()">TUTUP</button><h4>🌐 TERJEMAHKAN</h4><p>${esc(m.text)}</p><button onclick="aitr2('${id}','Indonesia')">KE INDONESIA</button><button onclick="aitr2('${id}','Inggris')">KE INGGRIS</button><button onclick="aitr2('${id}','Arab')">KE ARAB</button><div id=trr></div>`)}
+async function aitr2(id,l){const m=CM[id],e=$('trr');if(!m||!e)return;e.innerHTML='⏳ Menerjemahkan…';try{const a=await aicall([{role:'system',content:'Kamu penerjemah. Terjemahkan teks pengguna ke bahasa '+l+'. Balas hanya dengan hasil terjemahan tanpa penjelasan.'},{role:'user',content:m.text}]);const e2=$('trr');if(e2)e2.innerHTML='<p>'+afmt(a)+'</p>'}catch(x){const e2=$('trr');if(e2)e2.innerHTML='<p>Gagal menerjemahkan: '+esc(x.message||x)+'</p>'}}
+async function aiask(q,p,img){AIW=1;tyupd();try{const ctx=Object.keys(CM).sort().slice(-12).map(k=>CM[k]).filter(m=>m&&m.text&&!AIT.test(m.text)).map(m=>m.from+': '+m.text).join('\n'),qq=q.replace(/^\s*(@ai|_ai|@ea1|ea1)\b[\s,:]*/i,'')||(img?'Identifikasi foto ini: apa yang terlihat? Jelaskan secara singkat.':'Halo'),a=await aicall([{role:'system',content:AIS+' Kamu sedang dipanggil di dalam chat VATZAPS (chat pribadi, grup, atau saluran). Jawab singkat dan jelas. Beberapa pesan terakhir di chat ini:\n'+ctx},{role:'user',content:img?[{type:'text',text:qq},{type:'image_url',image_url:{url:img}}]:qq}]);await post(p,{from:'VATZAPS AI',ai:1,text:a,t:Date.now()});if(atts()&&CP==p&&$('ms'))asay(a)}catch(e){alert('VATZAPS AI gagal menjawab: '+(e.message||e))}finally{AIW=0;tyupd();cl()}}
+
+/* ---------- NOTIFIKASI & AVATAR ---------- */
+let NU={},NG={},NC={},NV=0,NT=0,NP=0,NB=null,NBU='',NINIT=false,UN={},NN={},NTO=0,NTG=null,AC=null,CA=null;
+const enc=encodeURIComponent,gq=async q=>(await chk(await fx(DB+q))).json();
+const av=(p,n,z)=>{z=z||46;n=String(n||'?');const st=`width:${z}px;height:${z}px;`;if(p)return `<img class=av style="${st}" src="${p}">`;let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `<span class=av style="${st}font-size:${Math.round(z*.45)}px;background:hsl(${h},45%,40%)">${esc(n.charAt(0).toUpperCase())}</span>`};
+function bdg(){let t=0;const s={chats:0,gchats:0,cchats:0};for(const p in UN){const n=UN[p]||0;t+=n;if(p.split('/')[0] in s)s[p.split('/')[0]]+=n}
+document.querySelectorAll('[data-p]').forEach(e=>{const n=UN[e.dataset.p]||0;e.textContent=n>19?'20+':n;e.style.display=n?'inline-flex':'none'});
+document.querySelectorAll('[data-k]').forEach(e=>{const n=s[e.dataset.k]||0;e.textContent=n>19?'20+':n;e.style.display=n?'inline-flex':'none'});
+document.title=(t?'('+t+') ':'')+'VATZAPS'}
+const nsave=()=>{try{LS.setItem('vzs_'+me,JSON.stringify(NB))}catch(e){}};
+let MU={},MUU='';function mload(){if(MUU==me)return;MUU=me;try{MU=JSON.parse(LS.getItem('vzm_'+me)||'{}')||{}}catch(e){MU={}}}
+const msave=()=>{try{LS.setItem('vzm_'+me,JSON.stringify(MU))}catch(e){}};
+function nload(){mload();if(NBU==me&&NB)return;NBU=me;UN={};NN={};let x=null;try{x=LS.getItem('vzs_'+me)}catch(e){}NINIT=!x;try{NB=x?JSON.parse(x)||{}:{}}catch(e){NB={}}}
+async function nmeta(){const[u,G,C,B]=await Promise.all([g('users'),g('groups'),g('channels'),g('blocks/'+me).catch(()=>null)]);BM=B||{};const x={};for(const k in u||{})x[k]={photo:u[k]&&u[k].photo,gender:u[k]&&u[k].gender,age:u[k]&&u[k].age,last:u[k]&&u[k].last};NU=x;NG=G||{};NC=C||{};NV++;const h=$('hav');if(h)h.innerHTML=av((NU[me]||{}).photo,me,68)}
+const SDN=new Set();let SV=0;
+async function asv(d){if(SV)return;const ks=Object.keys(d).filter(k=>d[k]&&d[k].stk&&d[k].from!=me&&!SDN.has(CP+k));if(!ks.length)return;SV=1;try{const a=await kget('st'),dn=await kget('sd');let ch=0;for(const k of ks){SDN.add(CP+k);if(dn.includes(k))continue;dn.push(k);ch=1;if(!a.includes(d[k].stk))a.push(d[k].stk)}if(ch){await kset('st',a);await kset('sd',dn)}}catch(e){}SV=0}
+function nrd(d){const k=Object.keys(d).sort();if(!k.length||!NB)return;const l=k[k.length-1];if(NB[CP]!=l){NB[CP]=l;nsave()}if(UN[CP]){UN[CP]=0;bdg()}}
+const pv=m=>m.text?m.text:m.stk?'🖼️ Stiker':m.vid?'🎬 Video':m.aud?'🎤 Voice note':m.doc?'📄 '+(m.fn||'Dokumen'):m.loc?'📍 Lokasi':m.con?'👤 Kontak: '+m.con:m.img?(m.once?'🔒 Foto 1x lihat':'📷 Foto'):m.ch?'📢 Saluran: '+(m.chn||''):'Pesan baru';
+function beep(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g2=AC.createGain();o.connect(g2);g2.connect(AC.destination);o.type='sine';o.frequency.value=880;g2.gain.setValueAtTime(.12,AC.currentTime);g2.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.3);o.start();o.stop(AC.currentTime+.3)}catch(e){}try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+function ntx(){clearTimeout(NTO);$('nt').classList.remove('on');$('nt').innerHTML=''}
+function toast(o){if(LKON)return;NTG=o;$('nt').innerHTML=`${av(o.photo,o.name,48)}<div class=tx><small class=nk>${esc(o.kind)}</small><b>${esc(o.title)}</b><span>${esc(o.body)}</span></div><button class=nx onclick="event.stopPropagation();ntx()">✕</button>`;$('nt').classList.add('on');clearTimeout(NTO);NTO=setTimeout(ntx,6000);beep()}
+$('nt').onclick=()=>{ntx();if(NTG)go(NTG.f,...NTG.a)};
+async function npoll(){if(!me||NP)return;NP=1;try{nload();if(!NT||Date.now()-NT>3e4){await nmeta();NT=Date.now()}
+const L=[],ck=await gq('chats.json?shallow=true')||{};
+for(const k in ck){let o=null;for(let i=1;i<k.length-1;i++){if(k[i]!='_')continue;const a=k.slice(0,i),b=k.slice(i+1);if(key(a,b)==k){if(a==me)o=b;else if(b==me)o=a}}if(o)L.push({p:'chats/'+k,t:'u',o})}
+for(const i in NG)if(NG[i]&&NG[i].members&&NG[i].members[me])L.push({p:'gchats/'+i,t:'g',o:i});
+for(const i in NC)if(NC[i]&&(NC[i].owner==me||(NC[i].fol&&NC[i].fol[me])))L.push({p:'cchats/'+i,t:'c',o:i});
+const R=await Promise.all(L.map(async x=>{try{const b=NB[x.p],q=b?`orderBy=${enc('"$key"')}&startAt=${enc('"'+b+'0"')}&limitToLast=20`:`orderBy=${enc('"$key"')}&limitToLast=${NINIT?1:20}`;return{x,d:await gq(x.p+'.json?'+q)||{}}}catch(e){return{x,d:null}}}));
+const F=[],nu={};let ch=NINIT;
+for(const r of R){const x=r.x;if(x.t=='u'&&BM[x.o]){nu[x.p]=0;continue}if(!r.d){nu[x.p]=UN[x.p]||0;continue}const ks=Object.keys(r.d).sort(),d=r.d;nu[x.p]=0;if(!ks.length)continue;const last=ks[ks.length-1];
+if(NINIT||(x.p==CP&&$('ms'))){NB[x.p]=last;ch=1;continue}
+const nw=ks.filter(k=>d[k]&&d[k].from!=me);
+if(!nw.length){NB[x.p]=last;ch=1;continue}
+nu[x.p]=nw.length;const lk=nw[nw.length-1];if(NN[x.p]!=lk){NN[x.p]=lk;if(x.t=='u')ktsave([x.o],(d[lk]||{}).t);if(!MU[x.p])F.push({x,m:d[lk]})}}
+UN=nu;NINIT=false;if(ch)nsave();bdg();
+if(F.length){F.sort((a,b)=>(b.m.t||0)-(a.m.t||0));const f=F[0],x=f.x,m=f.m;let o;
+if(x.t=='u')o={photo:(NU[x.o]||{}).photo,name:x.o,kind:'PESAN BARU',title:x.o,body:pv(m),f:dm1,a:[x.o]};
+else if(x.t=='g'){const G=NG[x.o];o={photo:G.photo,name:G.name,kind:'GRUP',title:G.name,body:m.from+': '+pv(m),f:gc,a:[x.o]}}
+else{const C=NC[x.o];o={photo:C.photo,name:C.name,kind:'SALURAN',title:C.name,body:pv(m),f:chan,a:[x.o]}}
+if(F.length>1)o.kind+=' · +'+(F.length-1)+' CHAT LAIN';toast(o)}
+}catch(e){}finally{NP=0}}
+setInterval(npoll,3000);
+/* ===== KONVERTER SATUAN ===== */
+const XVC={'Panjang':[['Kilometer','km',1000],['Meter','m',1],['Sentimeter','cm',.01],['Milimeter','mm',.001],['Mil','mi',1609.344],['Yard','yd',.9144],['Kaki','ft',.3048],['Inci','in',.0254]],
+'Berat':[['Ton','t',1000],['Kilogram','kg',1],['Gram','g',.001],['Miligram','mg',1e-6],['Pon','lb',.45359237],['Ons','oz',.028349523125]],
+'Suhu':[['Celsius','°C'],['Fahrenheit','°F'],['Kelvin','K']],
+'Luas':[['Kilometer persegi','km²',1e6],['Hektare','ha',1e4],['Meter persegi','m²',1],['Sentimeter persegi','cm²',1e-4],['Acre','ac',4046.8564224],['Kaki persegi','ft²',.09290304]],
+'Volume':[['Liter','L',1],['Mililiter','mL',.001],['Meter kubik','m³',1000],['Galon (AS)','gal',3.785411784],['Cangkir (AS)','cup',.2365882365],['Sendok makan','sdm',.015]],
+'Kecepatan':[['Meter/detik','m/s',1],['Kilometer/jam','km/j',1/3.6],['Mil/jam','mph',.44704],['Knot','kn',1852/3600]],
+'Data':[['Bit','bit',.125],['Byte','B',1],['Kilobyte','KB',1024],['Megabyte','MB',1048576],['Gigabyte','GB',1073741824],['Terabyte','TB',1099511627776]],
+'Waktu':[['Detik','dtk',1],['Menit','mnt',60],['Jam','jam',3600],['Hari','hari',86400],['Minggu','mgg',604800],['Tahun','thn',31557600]]};
+let XVK='Panjang',XVA=0,XVB=1,XVV='1';
+function xvcv(k,i,j,v){if(k=='Suhu'){const c=i==0?v:i==1?(v-32)*5/9:v-273.15;return j==0?c:j==1?c*9/5+32:c+273.15}const u=XVC[k];return v*u[i][2]/u[j][2]}
+function xvfmt(n){if(!isFinite(n))return'–';if(Math.abs(n)<1e-12)return'0';const a=Math.abs(n);if(a>=1e12||a<1e-6)return n.toExponential(4).replace('.',',');try{return Number(n.toPrecision(10)).toLocaleString('id-ID',{maximumFractionDigits:10})}catch(e){return String(Number(n.toPrecision(10)))}}
+function konv(){const U=XVC[XVK],op=s=>U.map((x,i)=>`<option value=${i}${i==s?' selected':''}>${x[0]} (${x[1]})</option>`).join(''),ss='font-size:16px;padding:10px 12px;border:1px solid #c9d8e3;border-radius:10px;background:#fff;color:#1b2733;width:100%;box-sizing:border-box';set(BK+`<h3>${BL('konv',28)} KONVERTER SATUAN</h3><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0">${Object.keys(XVC).map(k=>`<button onclick="xvk('${k}')" style="margin:0;padding:10px 0;font-size:11.5px;${k==XVK?'':'background:#e6f0f7!important;background-image:none!important;color:#1b2733!important;border:1px solid #c9d8e3!important;box-shadow:none!important;'}">${k.toUpperCase()}</button>`).join('')}</div><input id=vx_v inputmode=decimal placeholder="Isi angka" value="${esc(XVV)}" oninput="xvv(this.value)"><select id=vx_a onchange="xvs()" style="${ss};margin-top:6px">${op(XVA)}</select><button onclick="xvsw()" style="width:100%;margin:6px 0">⇅ TUKAR</button><select id=vx_b onchange="xvs()" style="${ss}">${op(XVB)}</select><div id=vx_r style="background:#fff;border:1px solid #d5e0e8;border-radius:14px;padding:12px;margin:10px 0;text-align:center;font-size:22px;font-weight:700;word-break:break-all;color:#1b2733"></div><h4>SEMUA SATUAN</h4><div id=vx_l></div>`);xvdraw()}
+function xvv(v){XVV=v;xvdraw()}
+function xvs(){XVA=+$('vx_a').value;XVB=+$('vx_b').value;xvdraw()}
+function xvsw(){const t=XVA;XVA=XVB;XVB=t;konv()}
+function xvk(k){XVK=k;XVA=0;XVB=1;konv()}
+function xvdraw(){const r=$('vx_r'),l=$('vx_l');if(!r)return;const U=XVC[XVK],t=XVV.trim().replace(',','.'),v=t===''||t=='-'||t=='.'?NaN:Number(t);if(isNaN(v)){r.innerHTML='<span style="font-size:15px;font-weight:400;color:#6b7b88">Isi angka dulu</span>';l.innerHTML='';return}r.textContent=xvfmt(v)+' '+U[XVA][1]+' = '+xvfmt(xvcv(XVK,XVA,XVB,v))+' '+U[XVB][1];l.innerHTML=U.map((x,i)=>i==XVA?'':`<div style="background:#fff;border-radius:12px;margin:8px 0;padding:10px;box-shadow:0 1px 2px #0002;text-align:left;display:flex;justify-content:space-between;gap:10px"><span>${x[0]}</span><b>${xvfmt(xvcv(XVK,XVA,i,v))} ${x[1]}</b></div>`).join('')}
+/* ---------- TULISAN DUA BAHASA: INDONESIA + (ENGLISH) ---------- */
+const BI={"1 MENIT": "1 MINUTE", "5 MENIT": "5 MINUTES", "10 MENIT": "10 MINUTES", "ANGGOTA": "MEMBERS", "ANGGOTA SALURAN": "CHANNEL MEMBERS", "BAGIKAN SALURAN KE USN": "SHARE CHANNEL TO USN", "BALAS": "REPLY", "BATAL": "CANCEL", "BATAL IKUTI SALURAN": "UNFOLLOW CHANNEL", "IKUTI SALURAN": "FOLLOW CHANNEL", "BUAT GRUP": "CREATE GROUP", "BUAT HTML": "CREATE HTML", "BUAT QR CODE": "CREATE QR CODE", "BUAT SALURAN": "CREATE CHANNEL", "BUAT STATUS": "CREATE STATUS", "BUAT STIKER": "CREATE STICKER", "BUBARKAN GRUP": "DISBAND GROUP", "BUBARKAN SALURAN": "DISBAND CHANNEL", "BUKA": "OPEN", "BUKA BLOKIR": "UNBLOCK", "BLOKIR": "BLOCK", "BUKAN ADMIN": "REMOVE ADMIN", "CATATAN PRIBADI": "PRIVATE NOTES", "CATATAN": "NOTES", "CATATAN PENTING": "IMPORTANT NOTES", "DAFTAR": "REGISTER", "FOTO": "PHOTO", "FOTO 1X LIHAT": "VIEW-ONCE PHOTO", "GRUP": "GROUPS", "HAPUS": "DELETE", "HAPUS CHAT": "DELETE CHAT", "HAPUS FOTO": "DELETE PHOTO", "HAPUS PESAN": "DELETE MESSAGE", "HAPUS SANDI": "DELETE PASSCODE", "HAPUS SEMUA PESAN": "DELETE ALL MESSAGES", "HAPUS SEMUA RIWAYAT AI": "DELETE ALL AI HISTORY", "HAPUS STATUS": "DELETE STATUS", "HAPUS VOICE": "DELETE VOICE", "JADIKAN ADMIN": "MAKE ADMIN", "JEDA": "PAUSE", "LANJUT": "RESUME", "MULAI": "START", "KALKULATOR": "CALCULATOR", "KE ARAB": "TO ARABIC", "KE INDONESIA": "TO INDONESIAN", "KE INGGRIS": "TO ENGLISH", "KELOLA ANGGOTA GRUP": "MANAGE GROUP MEMBERS", "KELOLA ANGGOTA SALURAN": "MANAGE CHANNEL MEMBERS", "KELUAR": "LOG OUT", "KELUAR DARI GRUP": "LEAVE GROUP", "KELUARKAN DARI GRUP": "REMOVE FROM GROUP", "KEMBALI": "BACK", "KEMBALI KE MENU": "BACK TO MENU", "KIRIM": "SEND", "KIRIM FOTO": "SEND PHOTO", "KIRIM KONTAK": "SEND CONTACT", "KIRIM PESAN": "SEND MESSAGE", "KONVERTER SATUAN": "UNIT CONVERTER", "KUNCI APLIKASI": "APP LOCK", "LANJUTKAN": "CONTINUE", "LIHAT FOTO (1X)": "VIEW PHOTO (ONCE)", "LIHAT STATUS": "VIEW STATUS", "LUPA SANDI (KELUAR AKUN)": "FORGOT PASSCODE (LOG OUT)", "MASUK": "LOGIN", "MENGERTI, MULAI": "GOT IT, START", "PEMBUAT QR CODE": "QR CODE MAKER", "PENGATURAN AKUN": "ACCOUNT SETTINGS", "PILIH APA YANG INGIN ADA UPDATE STATUS": "CHOOSE WHAT TO POST AS STATUS", "PILIH USN ACAK": "PICK RANDOM USN", "PUBLIKASIKAN SALURAN": "PUBLISH CHANNEL", "PUTARAN": "LAP", "RIWAYAT": "HISTORY", "SALIN": "COPY", "SALIN KODE HTML": "COPY HTML CODE", "SALIN TEKS": "COPY TEXT", "SALIN USERNAME": "COPY USERNAME", "SALIN WEB": "COPY WEB", "SALURAN": "CHANNELS", "SALURAN SAYA": "MY CHANNELS", "SELURUH PENGGUNA APLIKASI VATZAPS": "ALL VATZAPS USERS", "SEMUA SATUAN": "ALL UNITS", "SIMPAN CATATAN": "SAVE NOTE", "SIMPAN FOTO": "SAVE PHOTO", "SIMPAN KONTAK": "SAVE CONTACT", "SIMPAN PERUBAHAN": "SAVE CHANGES", "SIMPAN SANDI": "SAVE PASSCODE", "SIMPAN STIKER": "SAVE STICKER", "SIMPAN VIDEO": "SAVE VIDEO", "STATUS SAYA": "MY STATUS", "STIKER": "STICKERS", "STIKER SAYA": "MY STICKERS", "TAMBAH ANGGOTA": "ADD MEMBER", "TAMBAHKAN YANG DICENTANG": "ADD CHECKED", "TERJEMAHKAN": "TRANSLATE", "TIMER DAN STOPWATCH": "TIMER AND STOPWATCH", "TUTUP": "CLOSE", "DOKUMEN": "DOCUMENT", "KONTAK": "CONTACT", "LOKASI": "LOCATION", "LIHAT LOKASI": "VIEW LOCATION", "PUTAR VIDEO": "PLAY VIDEO", "PUTAR VOICE": "PLAY VOICE", "BACA": "READ ALOUD", "CARI PESAN": "SEARCH MESSAGES", "TUKAR": "SWAP", "PENGGUNA": "USERS", "PENGATURAN": "SETTINGS", "KONVERTER": "CONVERTER", "PANDUAN": "GUIDE", "ALAT DI DALAM CHAT": "TOOLS INSIDE CHAT", "BARU DITAMBAHKAN": "NEWLY ADDED", "BUAT APLIKASI PAKE WEB INI": "MAKE AN APP USING THIS WEB", "CARA PAKAI BUAT HTML": "HOW TO USE CREATE HTML", "CARA PAKAI TOOLS BARU": "HOW TO USE THE NEW TOOLS", "LANGKAH-LANGKAH": "STEPS", "KOTAK ALAT VATZAPS": "TOOLBOX", "MASUKKAN NAMA": "ENTER NAME", "MENU UTAMA": "MAIN MENU", "NAMA APLIKASI": "APP NAME", "PILIH WARNA": "CHOOSE COLORS", "WARNA BACKGROUND": "BACKGROUND COLOR", "WARNA LAINNYA": "OTHER COLOR", "TULISAN ATAS": "TOP TEXT", "TULISAN BAWAH": "BOTTOM TEXT", "PESAN BARU": "NEW MESSAGES", "PILIH FOTO": "CHOOSE PHOTO", "PILIH FOTO DARI GALERI": "CHOOSE PHOTO FROM GALLERY", "MASUKKAN NAMA GRUP": "ENTER GROUP NAME", "MASUKKAN NAMA SALURAN": "ENTER CHANNEL NAME", "MASUKKAN DESKRIPSI SALURAN": "ENTER CHANNEL DESCRIPTION", "MASUKKAN FOTO PROFIL GRUP": "ENTER GROUP PROFILE PHOTO", "MASUKKAN FOTO PROFIL SALURAN": "ENTER CHANNEL PROFILE PHOTO", "SANDI LAMA": "OLD PASSCODE", "SANDI BARU (4-8 ANGKA)": "NEW PASSCODE (4-8 DIGITS)", "WAKTU TIMER HABIS": "TIMER FINISHED", "Semua fitur dan cara memakainya": "All features and how to use them", "VATZAPS adalah aplikasi chat: kirim pesan, foto, video, suara, dokumen, lokasi, dan kontak ke sesama pengguna, grup, dan saluran, lengkap dengan status dan asisten AI.": "VATZAPS is a chat app: send messages, photos, videos, voice, documents, locations, and contacts to other users, groups, and channels, complete with status and an AI assistant.", "Tulis, cari, edit, dan salin catatan. Tersimpan di HP ini.": "Write, search, edit, and copy notes. Saved on this phone.", "Hitung cepat: tambah, kurang, kali, bagi, persen, dan kurung.": "Quick math: add, subtract, multiply, divide, percent, and brackets.", "Hitung mundur dengan bunyi dan getar, plus stopwatch dengan putaran.": "Countdown with sound and vibration, plus a stopwatch with laps.", "Ubah teks atau link jadi QR Code lalu unduh sebagai gambar.": "Turn text or a link into a QR Code and download it as an image.", "Ubah satuan panjang, berat, suhu, luas, volume, kecepatan, data, dan waktu.": "Convert units of length, weight, temperature, area, volume, speed, data, and time.", "Buat salinan aplikasi dengan nama, warna background, dan warna lainnya pilihanmu, lalu unduh sebagai file HTML.": "Make a copy of the app with your own name, background color, and other color, then download it as an HTML file.", "Pesan, foto, stiker, lokasi, dan kontak langsung muncul di chat lalu terkirim di latar belakang.": "Messages, photos, stickers, locations, and contacts appear in the chat right away and are sent in the background.", "Kalau koneksi putus sebentar, pengiriman dicoba lagi sendiri sebelum muncul error.": "If the connection drops briefly, sending is retried automatically before an error appears.", "Video, dokumen, dan voice note besar dipecah otomatis. Upload file besar bisa lebih lama.": "Large videos, documents, and voice notes are split automatically. Uploading large files can take longer.", "Tombol HAPUS hanya ada di Kontak Tersimpan. Username tetap ada di Seluruh Pengguna.": "The DELETE button only appears in Saved Contacts. The username stays in All Users.", "Daftar semua pengguna. Cari username, salin, chat, simpan kontak, lihat profil dan status.": "List of all users. Search usernames, copy, chat, save contacts, view profiles and status.", "Buat grup dengan memilih anggota. Admin menambah anggota, pemilik bisa membubarkan grup.": "Create a group by choosing members. Admins add members, and the owner can disband the group.", "Buat dan ikuti saluran, lalu bagikan ke teman. Hanya pemilik dan admin yang mengirim.": "Create and follow channels, then share them with friends. Only the owner and admins can post.", "Bagikan teks atau foto yang hilang setelah 1 jam. Bingkai di foto berarti ada status baru.": "Share text or photos that disappear after 1 hour. A frame around a photo means there is a new status.", "Koleksi stikermu. Ketuk stiker di chat lalu pilih SIMPAN STIKER. Ketuk stiker untuk mengirim.": "Your sticker collection. Tap a sticker in chat, then choose SAVE STICKER. Tap a sticker to send it.", "Tanya apa saja ke AI, termasuk foto dan suara. Di chat biasa awali pesan dengan @ai atau _ai.": "Ask the AI anything, including photos and voice. In regular chats, start your message with @ai or _ai.", "Ubah foto, username, dan password. Atur kunci sandi, lalu keluar akun.": "Change your photo, username, and password. Set the passcode lock, then log out.", "Aplikasi minta sandi saat dibuka supaya chatmu tetap pribadi. Atur di Pengaturan.": "The app asks for a passcode when opened so your chats stay private. Set it in Settings.", "Catatan pribadi dengan pencarian. Ketuk SIMPAN CATATAN, lalu EDIT, SALIN, atau HAPUS.": "Private notes with search. Tap SAVE NOTE, then EDIT, COPY, or DELETE.", "Ketuk angka dan tanda hitung, lalu =. C hapus semua, ⌫ hapus satu.": "Tap numbers and operators, then =. C clears all, ⌫ deletes one.", "Stopwatch dan timer hitung mundur. Isi menit dan detik lalu MULAI.": "Stopwatch and countdown timer. Enter minutes and seconds, then START.", "Ketik teks atau link, ketuk BUAT QR CODE, lalu DOWNLOAD PNG.": "Type text or a link, tap CREATE QR CODE, then DOWNLOAD PNG.", "Pilih jenis satuan, isi angka, lalu pilih satuan asal dan tujuan. Hasil langsung muncul.": "Choose a unit type, enter a number, then choose the source and target units. The result appears right away.", "Isi nama, pilih 2 warna (background dan lainnya), ketuk BUAT HTML, lalu DOWNLOAD HTML. Dilarang dijual dan dilarang mengubah struktur kode.": "Enter a name, choose 2 colors (background and other), tap CREATE HTML, then DOWNLOAD HTML. Selling and changing the code structure are prohibited.", "Ketuk CATATAN di menu utama, tulis isinya, lalu ketuk SIMPAN CATATAN.": "Tap NOTES in the main menu, write the content, then tap SAVE NOTE.", "Di tiap catatan ada EDIT, SALIN, dan HAPUS. Kolom CARI CATATAN membantu menemukan catatan.": "Each note has EDIT, COPY, and DELETE. The SEARCH NOTES field helps you find notes.", "Catatan hanya tersimpan di HP atau browser ini.": "Notes are only saved on this phone or browser.", "Ketuk angka dan tanda hitung (+ − × ÷ % dan kurung).": "Tap numbers and operators (+ − × ÷ % and brackets).", "Ketuk = untuk hasil. C menghapus semua, ⌫ menghapus satu karakter.": "Tap = for the result. C clears everything, ⌫ deletes one character.", "Riwayat hitungan terakhir muncul di bawah.": "Your latest calculations appear below.", "Stopwatch: ketuk MULAI, PUTARAN untuk mencatat putaran, JEDA, lalu RESET.": "Stopwatch: tap START, LAP to record a lap, PAUSE, then RESET.", "Timer: isi menit dan detik atau ketuk 1, 5, 10 MENIT, lalu MULAI.": "Timer: enter minutes and seconds or tap 1, 5, 10 MINUTES, then START.", "Saat waktu habis timer berbunyi dan bergetar.": "When time is up, the timer rings and vibrates.", "Ketik teks atau link, lalu ketuk BUAT QR CODE.": "Type text or a link, then tap CREATE QR CODE.", "Ketuk DOWNLOAD PNG untuk menyimpan gambarnya.": "Tap DOWNLOAD PNG to save the image.", "Pilih jenis satuan, misalnya PANJANG atau SUHU.": "Choose a unit type, for example LENGTH or TEMPERATURE.", "Isi angka, lalu pilih satuan asal dan satuan tujuan. Ketuk TUKAR untuk membalik.": "Enter a number, then choose the source and target units. Tap SWAP to reverse them.", "Hasil langsung muncul, lengkap dengan semua satuan lain di bawahnya.": "The result appears right away, along with all other units below it.", "Di menu utama ketuk BUAT HTML.": "In the main menu, tap CREATE HTML.", "Isi kolom MASUKKAN NAMA dengan nama aplikasimu.": "Fill in the ENTER NAME field with your app name.", "Di PILIH WARNA pilih 2 warna: WARNA BACKGROUND (latar aplikasi) dan WARNA LAINNYA (tombol, judul, ikon). Ketuk kotak WARNA LAIN untuk semua warna.": "Under CHOOSE COLORS pick 2 colors: BACKGROUND COLOR (app background) and OTHER COLOR (buttons, titles, icons). Tap the OTHER COLOR box for all colors.", "Ketuk tombol BUAT HTML. HTML aplikasi dengan nama dan tema barumu dibuat otomatis.": "Tap the CREATE HTML button. The app HTML with your new name and theme is made automatically.", "Centang pernyataan CATATAN PENTING, lalu ketuk DOWNLOAD HTML.": "Check the IMPORTANT NOTES statement, then tap DOWNLOAD HTML.", "Buka file hasil unduhan di browser HP atau komputer.": "Open the downloaded file in your phone or computer browser.", "DILARANG MENJUAL APLIKASI KARENA APLIKASI VATZAPS GRATIS": "DO NOT SELL THE APP BECAUSE THE VATZAPS APP IS FREE", "DILARANG MENGUBAH STRUKTUR KODE": "DO NOT CHANGE THE CODE STRUCTURE", "WAJIB DIPATUHI": "MUST BE OBEYED", "Ketik pesan lalu tekan KIRIM atau Enter. Pesan bisa membalas pesan lain.": "Type a message then press SEND or Enter. A message can reply to another message.", "Pilih foto, tulis keterangan, lalu KIRIM FOTO. Foto dikecilkan otomatis supaya cepat.": "Choose a photo, write a caption, then SEND PHOTO. Photos are shrunk automatically so they send fast.", "Foto yang hanya bisa dibuka sekali oleh penerima. Tidak bisa disimpan dari aplikasi.": "A photo the receiver can open only once. It cannot be saved from the app.", "Pilih video dari galeri. Penerima ketuk PUTAR VIDEO atau SIMPAN VIDEO.": "Choose a video from the gallery. The receiver taps PLAY VIDEO or SAVE VIDEO.", "Ketuk, bicara, lalu KIRIM atau BATAL. Maksimal rekam 2 menit.": "Tap, speak, then SEND or CANCEL. Maximum recording is 2 minutes.", "Kirim file apa saja. Penerima ketuk nama file untuk mengunduh.": "Send any file. The receiver taps the file name to download it.", "Bagikan posisimu. Penerima ketuk LIHAT LOKASI untuk membuka peta.": "Share your position. The receiver taps VIEW LOCATION to open the map.", "Bagikan username pengguna VATZAPS. Penerima bisa langsung chat atau menyimpannya.": "Share a VATZAPS user's username. The receiver can chat right away or save it.", "Kirim stiker dari koleksimu dengan satu ketukan.": "Send a sticker from your collection with one tap.", "Ketuk MENU di pesan: reaksi, balas, salin teks, terjemahkan, simpan foto atau video, hapus.": "Tap MENU on a message: react, reply, copy text, translate, save photo or video, delete.", "Cari kata di dalam chat. Hasil dihitung dan ditampilkan langsung.": "Search for a word in the chat. Results are counted and shown right away.", "Matikan notifikasi chat tertentu. Ketuk lagi untuk mengaktifkan.": "Mute notifications for a specific chat. Tap again to turn them back on.", "Dari profil atau chat: blokir orang supaya tidak bisa saling kirim pesan. Bisa dibuka lagi.": "From a profile or chat: block a person so you cannot message each other. You can unblock later.", "Tulis @ai diikuti pertanyaan, atau kirim foto dengan keterangan @ai. Suara AI bisa dinyalakan atau dimatikan.": "Write @ai followed by a question, or send a photo with the caption @ai. AI voice can be turned on or off.", "Buka lagi kapan saja lewat kotak PANDUAN di menu utama.": "Open it again anytime through the GUIDE tile in the main menu.", "Buat salinan aplikasi dengan nama dan tema warna milikmu.": "Make a copy of the app with your own name and color theme.", "PILIH WARNA (pilih 2 warna)": "CHOOSE COLORS (choose 2 colors)", "1. WARNA BACKGROUND": "1. BACKGROUND COLOR", "2. WARNA LAINNYA (tombol, judul, ikon)": "2. OTHER COLOR (buttons, titles, icons)", "Contoh tampilan: warna background dan warna lainnya": "Preview example: background color and other color", "WARNA LAIN (SEMUA WARNA):": "OTHER COLOR (ALL COLORS):", "Belum ada riwayat": "No history yet", "Belum ada catatan": "No notes yet", "Timer berbunyi dan bergetar saat habis, bahkan kalau kamu pindah halaman.": "The timer rings and vibrates when finished, even if you switch pages.", "Halo! Aku VATZAPS AI. Kirim foto untuk kuidentifikasi, tanyakan sesuatu, atau pakai VOICE CHAT.": "Hello! I'm VATZAPS AI. Send a photo for me to identify, ask something, or use VOICE CHAT.", "Belum ada pengguna lain": "No other users yet", "Username tidak ditemukan": "Username not found", "Belum ada kontak tersimpan. Kontak tersimpan otomatis saat seseorang mengirim chat atau membagikan kontak kepadamu.": "No saved contacts yet. Contacts are saved automatically when someone sends you a chat or shares a contact with you.", "Saya mematuhi CATATAN PENTING: tidak menjual aplikasi dan tidak mengubah struktur kode.": "I obey the IMPORTANT NOTES: I will not sell the app and will not change the code structure.", "tersimpan di kontakmu": "saved in your contacts", "tersimpan di stikermu": "saved in your stickers", "Centang CATATAN PENTING di atas, lalu ketuk DOWNLOAD HTML.": "Check the IMPORTANT NOTES above, then tap DOWNLOAD HTML.", "Ketuk SALIN WEB, lalu tempel alamatnya di browser.": "Tap COPY WEB, then paste the address in your browser.", "Di RFBuilder pilih Upload HTML dan pilih file HTML yang tadi diunduh.": "In RFBuilder choose Upload HTML and select the HTML file you just downloaded.", "Isi Nama Aplikasi dan Package Name (huruf kecil, angka, titik. Contoh: com.chatku.app).": "Fill in App Name and Package Name (lowercase letters, numbers, dots. Example: com.chatku.app).", "Upload icon (PNG/JPG, minimal 512x512 px).": "Upload an icon (PNG/JPG, at least 512x512 px).", "Centang izin yang dibutuhkan (internet, kamera, mikrofon, penyimpanan), lalu pilih orientasi layar.": "Check the permissions you need (internet, camera, microphone, storage), then choose the screen orientation.", "Ketuk Build APK Sekarang dan tunggu sekitar 30 sampai 60 detik.": "Tap Build APK Now and wait about 30 to 60 seconds.", "Unduh APK, lalu install di HP.": "Download the APK, then install it on your phone.", "RFBuilder adalah situs pihak lain. Ada batas build per hari untuk pengguna gratis.": "RFBuilder is a third-party site. There is a daily build limit for free users.", "Catatan Pribadi": "Private Notes", "Kalkulator": "Calculator", "Timer dan Stopwatch": "Timer and Stopwatch", "Konverter Satuan": "Unit Converter", "Buat HTML": "Create HTML", "Kirim Instan": "Instant Send", "Kirim Otomatis Diulang": "Automatic Retry", "File Tanpa Batas Ukuran": "Unlimited File Size", "Kontak Lebih Rapi": "Tidier Contacts", "Pengguna": "Users", "Grup": "Groups", "Saluran": "Channels", "Stiker": "Stickers", "Pengaturan": "Settings", "Kunci Sandi": "Passcode Lock", "Catatan": "Notes", "Kirim Teks": "Send Text", "Foto": "Photo", "Foto 1X Lihat": "View-Once Photo", "Dokumen": "Document", "Lokasi": "Location", "Kontak": "Contact", "MENU Pesan": "Message MENU", "Cari Pesan": "Search Messages", "Bisukan Notifikasi": "Mute Notifications", "Blokir": "Block", "AI di Chat": "AI in Chat", "Sentimeter": "Centimeter", "Milimeter": "Millimeter", "Mil": "Mile", "Kaki": "Foot", "Inci": "Inch", "Miligram": "Milligram", "Pon": "Pound", "Ons": "Ounce", "Kilometer persegi": "Square kilometer", "Hektare": "Hectare", "Meter persegi": "Square meter", "Sentimeter persegi": "Square centimeter", "Kaki persegi": "Square foot", "Mililiter": "Milliliter", "Meter kubik": "Cubic meter", "Galon (AS)": "Gallon (US)", "Cangkir (AS)": "Cup (US)", "Sendok makan": "Tablespoon", "Meter/detik": "Meters per second", "Kilometer/jam": "Kilometers per hour", "Mil/jam": "Miles per hour", "Detik": "Second", "Menit": "Minute", "Jam": "Hour", "Hari": "Day", "Minggu": "Week", "Tahun": "Year", "PANJANG": "LENGTH", "BERAT": "WEIGHT", "SUHU": "TEMPERATURE", "LUAS": "AREA", "KECEPATAN": "SPEED", "WAKTU": "TIME", "SUARA AI: OTOMATIS": "AI VOICE: AUTOMATIC", "SUARA AI: MATI": "AI VOICE: OFF", "CEWEK": "FEMALE", "COWOK": "MALE", "GANTI PROFIL ANDA": "CHANGE YOUR PROFILE", "GANTI PW ANDA": "CHANGE YOUR PASSWORD", "GANTI USN ANDA": "CHANGE YOUR USN", "CARI USERNAME": "SEARCH USERNAME", "CARI CATATAN": "SEARCH NOTES", "KETIK NAMA SALURAN / USERNAME PEMILIK": "TYPE CHANNEL NAME / OWNER USERNAME", "KETIK TEXT": "TYPE TEXT", "Cari pesan…": "Search messages…", "Contoh: CHATKU": "Example: CHATKU", "Ketik pesan": "Type a message", "Umur": "Age", "Tanya VATZAPS AI": "Ask VATZAPS AI", "Isi angka": "Enter a number", "Isi angka dulu": "Enter a number first", "Contoh: https://…": "Example: https://…", "BISUKAN NOTIFIKASI": "MUTE NOTIFICATIONS", "BUKA BISUKAN NOTIFIKASI": "UNMUTE NOTIFICATIONS"};
+const BIR=[[/^KONTAK TERSIMPAN\b/,'SAVED CONTACTS'],[/^(\d+) hasil$/,'$1 results']];
+const BIA={"Alamat web disalin": "Web address copied", "Centang dulu pernyataan CATATAN PENTING": "Please check the IMPORTANT NOTES statement first", "Foto tidak bisa dibaca": "The photo cannot be read", "Isi MASUKKAN NAMA dulu (huruf atau angka, minimal 2 karakter)": "Fill in ENTER NAME first (letters or numbers, at least 2 characters)", "Isi umur": "Enter your age", "Kode HTML disalin": "HTML code copied", "Kode aplikasi tidak terbaca di browser ini": "The app code cannot be read in this browser", "Pilih gender": "Choose gender", "Salin alamat web ini:": "Copy this web address:", "Tekan dan tahan lalu pilih SALIN": "Press and hold, then choose COPY", "USN 3-20 karakter (huruf kecil/angka/_), PW wajib": "USN must be 3-20 characters (lowercase/numbers/_), password required", "USN sudah dipakai": "USN already taken", "USN/PW salah": "Wrong USN/password", "Notifikasi chat ini dibisukan": "Notifications for this chat are muted", "Bisukan dibuka, notifikasi chat ini aktif lagi": "Unmuted, notifications for this chat are on again"};
+const BIAR=[[/^Hapus (.*) dari kontak tersimpan\?$/,'Delete $1 from saved contacts?'],[/^Nama harus berbeda dari (.*)$/,'The name must be different from $1'],[/^VATZAPS AI gagal menjawab: (.*)$/,'VATZAPS AI failed to answer: $1']];
+function bialert(m){const t=String(m==null?'':m);let e=BIA[t]||'';if(!e)for(const r of BIAR)if(r[0].test(t)){e=t.replace(r[0],r[1]);break}return e?t+'\n('+e+')':t}
+(function(){const a=window.alert,c=window.confirm,p=window.prompt;window.alert=m=>a.call(window,bialert(m));window.confirm=m=>c.call(window,bialert(m));window.prompt=(m,d)=>p.call(window,bialert(m),d)})();
+const BIE=/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F\u21c5\u25b6\u2b07\u2715\u200d]/gu,BIL=/^(B|STRONG|SMALL|SPAN|I|BR|A|CODE|EM|SVG|IMG)$/i;
+let BIO=null,BIT=0;
+function bien(t){if(BI[t])return BI[t];const u=t.replace(HNOW,'').replace(/\s+/g,' ').trim();if(u&&BI[u])return BI[u];for(const r of BIR)if(r[0].test(t))return t.replace(r[0],r[1]);return''}
+function bitx(el){let t='';el.childNodes.forEach(n=>{if(n.nodeType==3)t+=n.nodeValue;else if(n.nodeType==1&&!(n.classList&&n.classList.contains('en')))t+=n.tagName=='BR'?' ':(BIL.test(n.tagName)?bitx(n):'')});return t}
+function biscan(){BIT=0;if(BIO)BIO.disconnect();try{document.querySelectorAll('button,h2,h3,h4,b,p,label,li,div,span,small').forEach(el=>{if(el.classList.contains('t')||el.id=='ov'||el.id=='nt')return;const tg=el.tagName,hd=/^(BUTTON|H2|H3|H4)$/.test(tg);if(!hd&&el.closest('.m'))return;let t='';if(hd||tg=='B'||tg=='LABEL'){el.childNodes.forEach(n=>{if(n.nodeType==3)t+=n.nodeValue});if(tg=='B'&&el.parentElement){let o='';el.parentElement.childNodes.forEach(n=>{if(n.nodeType==3)o+=n.nodeValue});if(o.trim())t=''}}else{if([...el.children].some(c=>!BIL.test(c.tagName)))t='';else t=bitx(el)}t=t.replace(BIE,'').replace(/\s+/g,' ').trim();const e=t&&t.length<400?bien(t):'',old=[...el.children].find(c=>c.classList&&c.classList.contains('en'));if(!e){if(old)old.remove();return}const x='('+e+')';if(old){if(old.textContent!=x)old.textContent=x}else{const m=document.createElement('em');m.className='en';m.textContent=x;el.appendChild(m)}});document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{const p=el.getAttribute('placeholder');if(!p||el.dataset.bip==p)return;const e=bien(p.trim());if(e){const n=p+' ('+e+')';el.setAttribute('placeholder',n);el.dataset.bip=n}})}catch(x){}if(BIO)BIO.observe(document.body,{childList:true,subtree:true,characterData:true})}
+function bisched(){if(!BIT)BIT=setTimeout(biscan,60)}
+BIO=new MutationObserver(bisched);BIO.observe(document.body,{childList:true,subtree:true,characterData:true});biscan();
+/* ---------- START ---------- */
+(async()=>{if(LS.getItem('vzpin')&&LS.getItem('vz'))showLock();try{const s=JSON.parse(LS.getItem('vz')||'null');if(s){const d=await g('users/'+s.u);if(d&&d.pw==s.p){me=s.u;return d.gender?menu():(P={},su1())}}}catch(e){}welcome()})();
+</script></body></html>
